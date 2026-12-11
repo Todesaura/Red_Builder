@@ -32,3 +32,11 @@ export function armorPurchaseError(character, rules, item) {
   );
   return occupied ? `Du hast bereits ${item.slot === 'head' ? 'einen Kopfschutz' : 'eine Körperrüstung'}. Entferne das bisherige Teil, um es zu wechseln.` : null;
 }
+
+
+// A descriptive house-rule scale, separate from SP and mechanical armor penalties.
+export function armorVisibilityLabel(item) {
+  const labels=['','Unauffällig','Dezent','Erkennbar','Auffällig','Sehr auffällig'];
+  const rating=item?.conspicuousness;
+  return labels[rating]?`Auffälligkeit ${rating}/5 · ${labels[rating]}`:'';
+}

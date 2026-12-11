@@ -50,8 +50,8 @@ test('Übersicht und PDF-Daten enthalten nur tatsächlich gekaufte Waffen und ve
   const c=completeCharacter();assert.equal(renderOwnedWeaponOptions(c,rules,evaluateCharacter(c,rules)),'');
   buyEquipment(c,rules,'heavy-smg');buyEquipment(c,rules,'heavy-smg');buyEquipment(c,rules,'ammo-heavy-pistol');
   const before=structuredClone(c),entries=ownedWeaponOptions(c,rules,evaluateCharacter(c,rules));
-  assert.equal(entries.length,1);assert.equal(entries[0].quantity,2);assert.equal(entries[0].item.id,'heavy-smg');
-  const html=renderOwnedWeaponOptions(c,rules,evaluateCharacter(c,rules));assert.match(html,/2 × Schwere Maschinenpistole/);assert.doesNotMatch(html,/Schrotflinte|Raketenwerfer/);assert.deepEqual(c,before);
+  assert.equal(entries.length,2);assert.equal(entries[0].quantity,1);assert.equal(entries[0].item.id,'heavy-smg');assert.equal(entries[1].item.id,'heavy-smg~2');
+  const html=renderOwnedWeaponOptions(c,rules,evaluateCharacter(c,rules));assert.match(html,/1 × Schwere Maschinenpistole/);assert.match(html,/Exemplar 2/);assert.doesNotMatch(html,/Schrotflinte|Raketenwerfer/);assert.deepEqual(c,before);
 });
 test('Kaufkarten bleiben kompakt; Erklärungen stehen in einer aufklappbaren Ansicht',()=>{
   const v=evaluateCharacter(completeCharacter(),rules),html=renderWeaponOptionCard(item('smg'),v);

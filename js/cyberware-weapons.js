@@ -1,7 +1,6 @@
 // Weapons are derived from installed, valid implants, never saved as free inventory.
 export function installedCyberWeapons(character,rules,evaluated) {
-  if(evaluated.cyberware.errors.length)return [];
-  const entries=evaluated.cyberware.entries;
+  const entries=evaluated.cyberware.functionalEntries;
   return entries.filter(e=>e.definition.cyberWeapon&&![e.id,e.parent].some(id=>(character.campaign?.cyberDamaged??[]).includes(id))).map(e=>{
     const d=e.definition,paired=['arm-left','arm-right'].every(location=>entries.some(other=>other.catalogId===e.catalogId&&other.location===location&&![other.id,other.parent].some(id=>(character.campaign?.cyberDamaged??[]).includes(id))));
     const side=e.location==='arm-left'?'links':'rechts';

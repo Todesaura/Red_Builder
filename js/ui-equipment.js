@@ -1,5 +1,5 @@
 import {renderWornArmor} from './ui-armor-loadout.js?v=shoplabels1';
-import {armorPurchaseError} from './armor.js?v=shopcompact1';
+import {armorPurchaseError,armorVisibilityLabel} from './armor.js?v=shopcompact1';
 import {fundingPrice} from './ui-funding.js?v=inline1';
 import {renderClothing} from './ui-clothing.js?v=shopcompact1';
 import {renderStreetDrugs} from './ui-street-drugs.js?v=shopcompact1';
@@ -26,15 +26,14 @@ const weaponGroups={
   ammo:['Munition','Passende Sorten erscheinen beim Waffenkauf. Im Magazin nur eine Sorte laden.']
 };
 
-function remove(item){
+function remove(item,weaponIndex=null){
   const label=item.kind==='ammo'?'Packung entfernen':'Entfernen';
-  return `<button type="button" class="text-button" id="remove-equipment-${item.id}" data-remove-equipment="${item.id}" aria-label="${label}: ${e(item.name)}">${label} −</button>`;
+  return `<button type="button" class="text-button" id="remove-equipment-${item.id}${weaponIndex===null?'':'-'+weaponIndex}" data-remove-equipment="${item.id}" ${weaponIndex===null?'':`data-weapon-index="${weaponIndex}"`} aria-label="${label}: ${e(item.name)}">${label} −</button>`;
 }
 
-const unitCost=(character,item)=>item.cost+attachmentList(character,item.id).reduce((sum,attachment)=>sum+attachment.cost,0);
 
 function controls(item,character,rules,evaluated,quantity,{allowRemove=true,bundle=null}={}){
-  const cost=unitCost(character,item);
+  const cost=item.cost;
   const armorError=armorPurchaseError(character,rules,item);
   const limit=purchaseLoadoutError(character,rules,item.id);
   const available=evaluated.funds.remaining+(item.funding==='fashion'?evaluated.funds.fashionRemaining:0);
@@ -64,7 +63,7 @@ export function renderEquipment(character,rules,evaluated,category,state={}){
     const quantity=owned.get(item.id)??0;
     const recommended=isRecommended(character.role,item.id);
     const weapon=item.kind==='weapon',grenade=item.kind==='grenade',ammo=item.kind==='ammo';
-    const configured=weapon?weaponConfiguration(character,item):item;
+    const configured=item;
     const bundle=weapon&&item.skill!=='melee-weapon'?weaponAmmoBundle(rules,item.id,character):null;
     const heading=weapon||grenade?renderWeaponOptionCard(configured,evaluated,extrasFor(item),null,state.weaponSections):`<h3>${e(item.name)}</h3>`;
     const stats=weapon?[`<strong>${e(configured.damage)}</strong>`,`ROF ${configured.rof}`,`${configured.hands}-händig`,configured.concealable?'verdeckbar':null,configured.magazine?`Magazin ${configured.magazine}`:null].filter(Boolean).join(' · '):
@@ -81,12 +80,12 @@ export function renderEquipment(character,rules,evaluated,category,state={}){
     const parts=items.filter(part=>part.armorType===item.armorType);
     const recommended=parts.some(part=>isRecommended(character.role,part.id));
     return `<article class="equipment-card shop-card ${recommended?'role-recommended':''}">
-      <h3>${e(item.armorName)}</h3>${recommended?recommendationLabel:''}<p>SP ${item.sp}${item.penalty?` · −${item.penalty} REF / GES / BEW`:''}</p>
+      <h3>${e(item.armorName)}</h3>${recommended?recommendationLabel:''}<p>${e(parts.find(part=>part.slot==='body')?.description??item.description)}</p><p>SP ${item.sp}${item.penalty?` · −${item.penalty} REF / GES / BEW`:''}</p>
       <div class="armor-purchases">${parts.map(part=>{
         const quantity=owned.get(part.id)??0;
         const worn=character.equipment.armor?.[part.slot]===part.id;
         const wear=quantity&&!worn?`<button type="button" class="secondary" data-equip-armor="${part.id}" data-wear-armor="${part.slot}">Anlegen</button>`:'';
-        return `<div><strong>${part.slot==='head'?'Kopf':'Körper'}${quantity?` · ${worn?'angelegt':'gekauft'}${quantity>1?` (${quantity} ×)`:''}`:''}</strong>${wear}${controls(part,character,rules,evaluated,quantity)}</div>`;
+        return `<div><strong>${part.slot==='head'?'Kopf':'Körper'}${quantity?` · ${worn?'angelegt':'gekauft'}${quantity>1?` (${quantity} ×)`:''}`:''}</strong><small class="armor-visibility" data-attention="${part.conspicuousness}">${e(armorVisibilityLabel(part))}</small>${wear}${controls(part,character,rules,evaluated,quantity)}</div>`;
       }).join('')}</div></article>`;
   }
 
@@ -107,11 +106,15 @@ export function renderEquipment(character,rules,evaluated,category,state={}){
   const netrunner=category==='netrunner'?`<details class="shop-group-help" id="shop-net-help"><summary>Netzregeln nachschlagen</summary>${renderNetrunnerHelp(character,rules,evaluated)}</details>`:'';
   const purchases=weaponStock.length?`<section class="shop-bought-weapons" aria-labelledby="shop-bought-title">
     <h3 id="shop-bought-title">Im Inventar</h3>
-    <div class="inventory">${weaponStock.filter(item=>item.kind!=='ammo').map(item=>`<article>
-      <div class="stock-weapon-name">${renderWeaponOptionCard(item.kind==='weapon'?weaponConfiguration(character,item):item,evaluated,extrasFor(item),owned.get(item.id),state.weaponSections)}
-        <small>${(unitCost(character,item)*owned.get(item.id)).toLocaleString('de-DE')} eb</small></div>
-      ${remove(item)}${renderWeaponAttachments(character,item,rules,evaluated,state)}
-    </article>`).join('')}</div>
+    <div class="inventory">${weaponStock.filter(item=>item.kind!=='ammo').flatMap(item=>
+      Array.from({length:item.kind==='weapon'?owned.get(item.id):1},(_,weaponIndex)=>{
+        const configured=item.kind==='weapon'?weaponConfiguration(character,item,weaponIndex,evaluated.cyberware.functionalEntries):item;
+        const quantity=item.kind==='weapon'?1:owned.get(item.id);
+        const cost=item.cost+(item.kind==='weapon'?attachmentList(character,item.id,weaponIndex).reduce((sum,a)=>sum+a.cost,0):0);
+        return `<article><div class="stock-weapon-name">${renderWeaponOptionCard(configured,evaluated,extrasFor(configured),quantity,state.weaponSections)}
+          <small>${(cost*quantity).toLocaleString('de-DE')} eb</small></div>
+          ${remove(item,item.kind==='weapon'?weaponIndex:null)}${renderWeaponAttachments(character,item,rules,evaluated,state,weaponIndex)}</article>`;
+      })).join('')}</div>
     ${weaponStock.some(item=>item.kind==='ammo')?`<div class="shop-ammo-stock"><h4>Munition</h4><ul>
       ${weaponStock.filter(item=>item.kind==='ammo').map(item=>`<li><span>${e(item.name)} <strong>${owned.get(item.id)*item.units-(character.campaign?.ammoSpent?.[item.id]??0)} Stück</strong></span>${remove(item)}</li>`).join('')}
     </ul></div>`:''}
@@ -119,5 +122,5 @@ export function renderEquipment(character,rules,evaluated,category,state={}){
   const cards=category==='weapons'?Object.entries(weaponGroups).map(([key,[label,help]])=>weaponGroup(key,label,help)).join(''):
     category==='armor'?grid(items.filter(item=>item.slot==='head').map(armorCard).join('')):
     category==='netrunner'?Object.entries(NETRUNNER_GROUPS).map(([key,label])=>`<details class="weapon-catalog-group" id="shop-net-${key}"><summary>${e(label)}</summary>${grid(items.filter(item=>item.netrunner.group===key).map(card).join(''))}</details>`).join(''):grid(items.map(card).join(''));
-  return `<section class="equipment-section compact-shop"><div class="section-heading"><div><h2>${names[category]}</h2>${category==='armor'?'<p>Ein Kopfschutz und eine Körperpanzerung pro Charakter.</p>':''}</div></div>${limits}${category==='armor'?renderWornArmor(evaluated):''}${custom}${netrunner}${purchases}${cards}</section>`;
+  return `<section class="equipment-section compact-shop"><div class="section-heading"><div><h2>${names[category]}</h2>${category==='armor'?'<p>Ein Kopfschutz und eine Körperpanzerung pro Charakter.</p><small>Auffälligkeit: Hausregel von 1 (unauffällig) bis 5 (sehr auffällig). Outfit und Kontrollen beurteilt die Spielleitung.</small>':''}</div></div>${limits}${category==='armor'?renderWornArmor(evaluated):''}${custom}${netrunner}${purchases}${cards}</section>`;
 }

@@ -1,7 +1,10 @@
 import { localizeAttributeText } from './attribute-labels.js';
 import {germanNetText} from './netrunner-german.js';
-import {meleeReferenceColumns,meleeAttackRows} from './pdf-combat-reference.js?v=humanshield1';
-import {quickReferenceColumns} from './pdf-cheatsheet-content.js?v=combatpages2';
+import {pdfTheme,drawPdfHeader} from './pdf-theme.js?v=pdftheme1';
+import {meleeReferenceColumns,meleeAttackRows} from './pdf-combat-reference.js?v=referencefix1';
+import {quickReferenceColumns} from './pdf-cheatsheet-content.js?v=referencefix1';
+import {martialArtsReference} from './pdf-special-moves.js?v=referencefix1';
+import {richLines,drawReferencePages} from './pdf-reference-pages.js?v=pdftheme1';
 import { WEAPON_PROFILES,weaponProfile } from './weapon-options.js?v=shopping1';
 
 // Cyberpunk RED core, p. 173: single-shot and Autofire are separate tables.
@@ -24,11 +27,13 @@ export function criticalInjuryChance(damage) {
 
 const plainStats={INT:'Intelligenz',REF:'Reflexe',GES:'Geschicklichkeit',TCH:'Technik',COO:'Coolness',WIL:'Willenskraft',GLK:'Glück',BEW:'Bewegung',KRA:'Körperkraft',EMP:'Empathie',SP:'Schutzwert',TP:'Trefferpunkte',HUM:'Menschlichkeit',DV:'Schwierigkeitsgrad',ROF:'Angriffe',Interface:'Schnittstelle',Maker:'Erfinder',Teamwork:'Teamführung',Operator:'Vermittler',Moto:'Fahrzeugmeisterschaft',Speedheal:'Schnellheilung',Stim:'Stimulans',Surge:'Wachmacher',Rapidetox:'Schnellentgiftung',Antibiotic:'Antibiotikum'};
 export const cheatsheetGerman = value => germanNetText(localizeAttributeText(String(value).replace(/EMP-Granate/g,'Impulsgranate'))).replace(/Neural Link/g,'Neuralimplantat').replace(/Interface Plugs/g,'Schnittstellenbuchsen').replace(/\b(INT|REF|GES|TCH|COO|WIL|GLK|BEW|KRA|EMP|SP|TP|HUM|DV|ROF|Interface|Maker|Teamwork|Operator|Moto|Speedheal|Stim|Surge|Rapidetox|Antibiotic)\b/g,key=>plainStats[key]).replace(/Cyberware/g,'Implantate').replace(/Slugs/g,'Flintenlaufgeschosse');
+const armorProtection = data => `Kopf / Körper ${data.armor.headSP} / ${data.armor.bodySP} (ohne Rüstung ${data.armor.cyberHeadSP ?? 0} / ${data.armor.cyberBodySP ?? 0})`;
+
 export function cheatsheetWeaponRows(data) {
   const physical=data.attackOptions.flatMap(({item,options})=>{
     const profile=item.kind==='grenade'?'thrown':weaponProfile(item);
     const label=item.shortName??item.name;
-    const key=item.autofirePenalty?'pistol':item.id==='sniper-rifle'?'sniper':item.id==='grenade-launcher'?'grenade':item.id==='rocket-launcher'?'rocket':profile==='single'?'pistol':profile;
+    const key=item.autofirePenalty?'pistol':(item.baseWeaponId??item.id)==='sniper-rifle'?'sniper':(item.baseWeaponId??item.id)==='grenade-launcher'?'grenade':(item.baseWeaponId??item.id)==='rocket-launcher'?'rocket':profile==='single'?'pistol':profile;
     const aimed=options.find(mode=>mode.id==='aimed');
     const normalBase=aimed?aimed.base+8:options.find(mode=>['explosive','thrown'].includes(mode.id))?.base;
     const normal={id:item.id,name:`${label} / Normal`,mode:'normal',damage:item.damage,rof:item.rof,magazine:item.magazine??'-',capacity:item.magazineCount===2?`${item.magazine}x2`:item.magazine??'-',rounds:profile==='melee'?'-':1,base:normalBase,aimed:aimed?.base??'-',dvs:profile==='thrown'?[16,15,15,null,null,null,null,null]:SINGLE_SHOT_DVS[key]??null,melee:profile==='melee',reach:item.reach??2};
@@ -56,35 +61,58 @@ export function cheatsheetColumns(data) {
   return quickReferenceColumns(data).map(column=>column.map(([title,rows])=>[cheatsheetGerman(title),rows.map(cheatsheetGerman)]));
 }
 
-export function drawCombatCheatsheet(pdf,data,{font,rgb,text}) {
+export function drawCombatCheatsheet(pdf,data,{font,rgb,text,referenceCards=null}) {
   const width=841.89,height=595.28,margin=22,gap=14;
   const columnWidth=(width-2*margin-2*gap)/3;
-  const bold=pdf.embedStandardFont('Helvetica-Bold');
-  const red=rgb(.7,.08,.12),ink=rgb(.08,.12,.16),pale=rgb(.94,.96,.96);
+  const {bold,red,ink,pale}=pdfTheme(pdf,rgb);
   const rows=meleeAttackRows(data,cheatsheetWeaponRows(data)).map(row=>({...row,criticalChance:criticalInjuryChance(row.damage)}));
-  const columns=meleeReferenceColumns(data);
+  const columns=meleeReferenceColumns(data),deferred=martialArtsReference(data);
   const rowHeight=rows.length>6?11.5:15;
   const tableBottom=height-108-rows.length*rowHeight;
   const contentTop=tableBottom-24;
-  let plan;
-  for(const size of [10,9.5,9,8.5]) {
-    const groups=columns.map(column=>column.map(([title,paragraphs])=>({title,paragraphs:paragraphs.map(value=>richLines(value,font,bold,size,columnWidth-12,text))})));
-    const bottoms=groups.map(cards=>contentTop-cards.reduce((sum,card)=>sum+24+card.paragraphs.reduce((total,lines)=>total+lines.length*size*1.2+5,0),0));
-    if(Math.min(...bottoms)>=40){plan={size,groups,bottoms};break;}
+  const planColumns=()=>{
+    for(const size of [10,9.5,9,8.5]) {
+      const groups=columns.map(column=>column.map(([title,paragraphs])=>({title,paragraphs:paragraphs.map(value=>richLines(value,font,bold,size,columnWidth-12,text))})));
+      const bottoms=groups.map(cards=>contentTop-cards.reduce((sum,card)=>sum+24+card.paragraphs.reduce((total,lines)=>total+lines.length*size*1.2+5,0),0));
+      if(Math.min(...bottoms)>=40)return {size,groups,bottoms};
+      // Reflow whole cards before creating an overflow page for a single long column.
+      const height=card=>24+card.paragraphs.reduce((total,lines)=>total+lines.length*size*1.2+5,0);
+      const balanced=groups.map(group=>group.slice(0,1)),heights=balanced.map(group=>group.reduce((sum,card)=>sum+height(card),0));
+      const rest=groups.flatMap((group,column)=>group.slice(1).map((card,index)=>({...card,preferred:column,order:column*100+index}))).sort((a,b)=>height(b)-height(a));
+      let fits=true;
+      for(const card of rest){
+        const targets=heights.map((used,index)=>({used,index})).filter(t=>t.used+height(card)<=contentTop-40)
+          .sort((a,b)=>(a.index===card.preferred?-1:0)-(b.index===card.preferred?-1:0)||a.used-b.used);
+        if(!targets.length){fits=false;break;}
+        balanced[targets[0].index].push(card);heights[targets[0].index]+=height(card);
+      }
+      if(fits&&Math.max(...heights)<=contentTop-40){
+        for(const group of balanced){const anchor=group.shift();group.sort((a,b)=>a.order-b.order);if(anchor)group.unshift(anchor);}
+        return {size,groups:balanced,bottoms:heights.map(used=>contentTop-used)};
+      }
+    }
+    return null;
+  };
+  let plan=planColumns();
+  while(!plan){
+    const candidates=columns.map((column,index)=>({index,weight:column.reduce((sum,card)=>sum+card[1].join(' ').length,0)})).filter(c=>columns[c.index].length);
+    const largest=candidates.sort((a,b)=>b.weight-a.weight)[0];
+    if(!largest)throw new Error('Die Nahkampf-Tabelle ist zu groß für eine A4-Seite.');
+    deferred.push(columns[largest.index].pop());
+    plan=planColumns();
   }
-  if(!plan)throw new Error('Die Nahkampf-Referenz enthält zu viele Waffen für eine lesbare Seite.');
   const page=pdf.addPage([width,height]);
-  page.drawRectangle({x:0,y:height-5,width,height:5,color:red});
+  drawPdfHeader(page,'Cheatsheet 2',{font,bold,rgb,margin});
   const label=(value,x,y,size=8,f=font,color=ink)=>page.drawText(text(String(value)),{x,y,font:f,size,color});
   const fitted=(value,x,y,width,size=8,f=font,color=ink)=>{
     let valueText=text(String(value));
     while(valueText&&f.widthOfTextAtSize(valueText,size)>width)size-=.2;
     label(valueText,x,y,size,f,color);
   };
-  label('Cheatsheet 2',margin,height-32,23,bold,red);
+
   fitted(`${data.name} / ${data.role} / Rang ${data.rank}`,181,height-29,width-205,11,bold);
   page.drawRectangle({x:margin,y:height-71,width:width-2*margin,height:30,color:pale});
-  label(`Initiative ${data.derived.initiative} + 1W10    Bewegung ${data.attributes.MOVE.effective*2} m    Trefferpunkte ${data.campaign?(data.health.current+'/'+data.derived.hp):data.derived.hp}    Kopf / Körper ${data.armor.headSP} / ${data.armor.bodySP}    Ausweichen ${skillBase(data,'evasion')} + 1W10`,margin+7,height-55,9,bold);
+  fitted(`Initiative ${data.derived.initiative} + 1W10    Bewegung ${data.attributes.MOVE.effective*2} m    Trefferpunkte ${data.campaign?(data.health.current+'/'+data.derived.hp):data.derived.hp}    ${armorProtection(data)}    Ausweichen ${skillBase(data,'evasion')} + 1W10`,margin+7,height-55,width-2*margin-14,9,bold);
   label(`Menschlichkeit ${data.humanity.current}/${data.humanity.maximum} / Empathie ${data.attributes.EMP.effective}    Rüstungsabzug -${data.armor.penalty} bereits enthalten; situative Boni extra.`,margin+7,height-66,8,font,rgb(.32,.38,.42));
   label('NAHKAMPF / WÜRFEL / RÜSTUNG · Krit. % je Schadenswurf nach Treffer.',margin,height-86,8.5,bold,red);
   const widths=[190,50,45,52,75,55,width-2*margin-467];
@@ -114,44 +142,23 @@ export function drawCombatCheatsheet(pdf,data,{font,rgb,text}) {
     }
   });
   page.drawText('Cyberpunk RED S. 169-178, 184 (menschlicher Schutzschild); Edgerunner Folio S. 5; RTG-Regelklärungen 1.3 S. 4.',{x:margin,y:18,font,size:7,color:ink});
-  return {page,rows,layout:{fontSize:plan.size,bounds,tableBottom}};
+  if(deferred.length)label('Weitere Regeln und deine Spezialmanöver: siehe zusätzliche Referenzseite.',margin,29,7,font);
+  const references=referenceCards?(referenceCards.push(...deferred),{pages:[],layouts:[]}):drawReferencePages(pdf,data,deferred,{font,rgb,text});
+  return {page,rows,references,layout:{fontSize:plan.size,bounds,tableBottom}};
 }
 
 const skillBase=(data,id)=>data.skills.find(entry=>entry.id===id)?.base??0;
 
-// Small rich-text wrapper: bold labels/formulas keep their measured font width.
-function richLines(value,font,bold,size,width,text) {
-  const runs=[];
-  String(value).split(/(\*\*.*?\*\*)/g).forEach(part=>{
-    const strong=part.startsWith('**');
-    const label=text(strong?part.slice(2,-2):part);
-    for(const word of label.match(/-?\d+ \+ 1W10\s*|\S+\s*|\s+/g)??[]){
-      // A closing punctuation mark stays with the preceding word, even across bold spans.
-      if(/^[.,;:!?)]/.test(word)&&runs.length&&!/\s$/.test(runs.at(-1).text))runs.at(-1).text+=word;
-      else runs.push({text:word,font:strong?bold:font});
-    }
-  });
-  const lines=[];let line=[],used=0;
-  for(const run of runs){
-    const length=run.font.widthOfTextAtSize(run.text,size);
-    if(used+length>width&&line.length){lines.push(line);line=[];used=0;run.text=run.text.trimStart();}
-    line.push(run);used+=run.font.widthOfTextAtSize(run.text,size);
-  }
-  if(line.length)lines.push(line);
-  return lines;
-}
-
-// One A4 landscape page; cards are atomic, so a rule never continues in another column.
-export function drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait=false,compactOverride=false}) {
-  const rows=cheatsheetWeaponRows(data).filter(row=>!row.melee),columns=cheatsheetColumns(data);
+// Prefer one A4 page; complete excess rule cards go to the appended reference.
+export function drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait=false,compactOverride=false,referenceCards=null,columnsOverride=null,spilledCards=[]}) {
+  const rows=cheatsheetWeaponRows(data).filter(row=>!row.melee),columns=columnsOverride??cheatsheetColumns(data);
   // Very large inventories retain aimed values in a column; suppressive rules stay below.
   const compactModes=compactOverride||rows.length>26;
   const tableRows=compactModes?rows.filter(row=>!['aimed','suppressive'].includes(row.mode)):rows;
   const portrait=preferPortrait||tableRows.length>10||(data.netPrograms?.length??0)>8;
   const width=portrait?595.28:841.89,height=portrait?841.89:595.28,columnCount=portrait?2:3;
   const margin=22,gap=12,colWidth=(width-2*margin-(columnCount-1)*gap)/columnCount;
-  const bold=pdf.embedStandardFont('Helvetica-Bold');
-  const ink=rgb(.08,.12,.16),muted=rgb(.32,.38,.42),red=rgb(.7,.08,.12),pale=rgb(.94,.96,.96);
+  const {bold,ink,muted,red,pale}=pdfTheme(pdf,rgb);
   const rowHeight=tableRows.length>8?11.5:15;
   const tableBottom=height-108-Math.max(1,tableRows.length)*rowHeight;
   const top=tableBottom-19,available=top-44;
@@ -170,7 +177,9 @@ export function drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait=false,comp
     for(const card of anchors){groups[card.preferred].push(card);heights[card.preferred]+=card.height;}
     const rest=cards.filter(c=>!c.isAnchor).sort((a,b)=>b.height-a.height);
     if(cards.reduce((sum,c)=>sum+c.height,0)>available*columnCount)continue;
+    let attempts=0;
     const assign=index=>{
+      if(++attempts>20000)return false;
       if(index===rest.length)return true;
       const card=rest[index];
       const choices=groups.map((_,i)=>i).sort((a,b)=>(heights[a]+(a===card.preferred?0:1000))-(heights[b]+(b===card.preferred?0:1000)));
@@ -186,24 +195,34 @@ export function drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait=false,comp
       plan={groups,size,lineHeight,paragraphGap,heights,titleSpace:overhead===15?14:15,cardGap:overhead===15?1:4};break;
     }
   }
-  if(!plan&&!portrait)return drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait:true,compactOverride});
-  if(!plan&&!compactModes)return drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait:true,compactOverride:true});
-  if(!plan)throw new Error('Das Cheatsheet passt nicht lesbar auf eine DIN-A4-Seite. Die vorhandenen Ausrüstungsbeschreibungen sind zu umfangreich.');
+  if(!plan&&!portrait)return drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait:true,compactOverride,referenceCards,columnsOverride,spilledCards});
+  if(!plan&&!compactModes)return drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait:true,compactOverride:true,referenceCards,columnsOverride,spilledCards});
+  if(!plan){
+    const next=columns.map(column=>[...column]);
+    const choices=next.flatMap((column,c)=>column.map((card,index)=>({c,index,card,weight:card[1].join(' ').length})))
+      .sort((a,b)=>(a.index===0)-(b.index===0)||b.weight-a.weight);
+    const move=choices[0];
+    if(!move)throw new Error('Die Fernkampf-Tabelle ist zu groß für eine A4-Seite.');
+    next[move.c].splice(move.index,1);
+    return drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait:true,compactOverride:true,referenceCards,columnsOverride:next,spilledCards:[...spilledCards,move.card]});
+  }
   const page=pdf.addPage([width,height]);
   const line=(value,x,y,size=9,color=ink,f=font)=>page.drawText(text(value),{x,y,size,font:f,color});
   const oneLine=(value,x,y,w,size=8,color=ink,f=font)=>{
     let label=text(value);if(f.widthOfTextAtSize(label,size)>w){while(label&&f.widthOfTextAtSize(label+'...',size)>w)label=label.slice(0,-1);label+='...';}
     line(label,x,y,size,color,f);
   };
-  page.drawRectangle({x:0,y:height-5,width,height:5,color:red});
-  line('Cheatsheet 1',margin,height-32,23,red,bold);
+  drawPdfHeader(page,'Cheatsheet 1',{font,bold,rgb,margin});
   oneLine(`${data.name} / ${data.role} / Rang ${data.rank}`,181,height-29,width-205,11,ink,bold);
-  page.drawRectangle({x:margin,y:height-71,width:width-2*margin,height:30,color:pale});
+  page.drawRectangle({x:margin,y:height-(portrait?77:71),width:width-2*margin,height:portrait?40:30,color:pale});
   const vitals=`Initiative ${data.derived.initiative} + 1W10    Bewegung ${data.attributes.MOVE.effective*2} m    Trefferpunkte ${data.campaign?(data.health.current+'/'+data.derived.hp):data.derived.hp}`;
-  const defense=`Kopf / Körper ${data.armor.headSP} / ${data.armor.bodySP}    Ausweichen ${data.skills.find(s=>s.id==='evasion')?.base??0} + 1W10`;
+  const defense=`${armorProtection(data)}    Ausweichen ${data.skills.find(s=>s.id==='evasion')?.base??0} + 1W10`;
   const humanity=`Menschlichkeit ${data.humanity.current}/${data.humanity.maximum} / Empathie ${data.attributes.EMP.effective}`;
-  line(portrait?vitals:vitals+'    '+defense,margin+7,height-55,9,ink,bold);
-  line(portrait?defense+'    '+humanity:humanity+`    Rüstungsabzug -${data.armor.penalty} bereits enthalten; situative Boni extra.`,margin+7,height-66,8,muted);
+  const header = portrait?vitals:vitals+'    '+defense;
+  const headerSize=Math.min(9,(width-2*margin-14)/bold.widthOfTextAtSize(text(header),1));
+  line(header,margin+7,height-(portrait?48:55),headerSize,ink,bold);
+  if(portrait)line(defense,margin+7,height-59,8,muted);
+  line(humanity+`    Rüstungsabzug -${data.armor.penalty} bereits enthalten${portrait?'.':'; situative Boni extra.'}`,margin+7,height-(portrait?70:66),8,muted);
   line('FERNKAMPF / WÜRFEL / DISTANZ (m) · Krit. % je Schadenswurf nach Treffer; NET: nicht anwendbar.',margin,height-86,8.5,red,bold);
   const factor=(width-2*margin)/794;
   const widths=portrait?[110,35,32,28,55,45,...Array(8).fill((width-2*margin-305)/8)]:[125,40,36,50,60,43,...Array(8).fill(55)].map(n=>n*factor);
@@ -243,6 +262,7 @@ export function drawCheatsheet(pdf,data,{font,rgb,text,preferPortrait=false,comp
     }
   });
   line(compactModes?'Würfel vollständig; Gezielt enthält -8. A/M = Angriffe/Aktion / Magazin; * = Verbrauch. MP = Maschinenpistole.':'Würfel vollständig angegeben. Gezielt enthält -8. A/M = Angriffe/Aktion / Magazin; Schuss = Verbrauch je Angriff. MP = Maschinenpistole.',margin,29,portrait?6.6:7,muted);
-  line('Regeln: Cyberpunk RED S. 129, 144-188, 196-208, 222; RTG-Regelklärungen 1.3. Waffenvarianten: Projekt-Hausregeln.',margin,18,6.6,muted);
-  return {rows,page,layout:{fontSize:plan.size,bounds,width,height,compactModes,tableRows:tableRows.length}};
+  line(spilledCards.length?'Weitere Regelblöcke: siehe zusätzliche Referenzseite. Quellen: Cyberpunk RED S. 129, 144-188, 196-208, 222; RTG FAQ 1.3.':'Regeln: Cyberpunk RED S. 129, 144-188, 196-208, 222; RTG-Regelklärungen 1.3. Waffenvarianten: Projekt-Hausregeln.',margin,18,6.6,muted);
+  const references=referenceCards?(referenceCards.push(...spilledCards),{pages:[],layouts:[]}):drawReferencePages(pdf,data,spilledCards,{font,rgb,text});
+  return {rows,page,references,layout:{fontSize:plan.size,bounds,width,height,compactModes,tableRows:tableRows.length}};
 }

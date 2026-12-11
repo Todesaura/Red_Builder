@@ -102,7 +102,8 @@
       "sp": 4,
       "penalty": 0,
       "cost": 20,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 2,
+      "description": "Lederkleidung für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -115,7 +116,8 @@
       "sp": 4,
       "penalty": 0,
       "cost": 20,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 1,
+      "description": "Normale Lederkleidung: unauffälliger Alltagsschutz, aber nur geringer Schutz gegen Waffen.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -128,7 +130,8 @@
       "sp": 7,
       "penalty": 0,
       "cost": 50,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 2,
+      "description": "Kevlar für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -141,7 +144,8 @@
       "sp": 7,
       "penalty": 0,
       "cost": 50,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 2,
+      "description": "Kann als normale Kleidung, Anzug oder Unterziehweste gestaltet werden. Günstiger, aber weniger Schutz als eine leichte Panzerjacke; beide ohne Attributabzüge.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -154,7 +158,8 @@
       "sp": 11,
       "penalty": 0,
       "cost": 100,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 4,
+      "description": "Leichte Panzerjacke für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -167,7 +172,8 @@
       "sp": 11,
       "penalty": 0,
       "cost": 100,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 3,
+      "description": "Mehr Schutz als Kevlar, ebenfalls ohne Attributabzüge. Wirkt gepanzert und fällt bei Kontrollen eher auf.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -180,7 +186,8 @@
       "sp": 11,
       "penalty": 0,
       "cost": 1000,
-      "description": "Eng anliegende Rüstung mit Halterung für ein Cyberdeck.",
+      "conspicuousness": 2,
+      "description": "Bodyweight Suit für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -193,7 +200,8 @@
       "sp": 11,
       "penalty": 0,
       "cost": 1000,
-      "description": "Eng anliegende Rüstung mit Halterung für ein Cyberdeck.",
+      "conspicuousness": 1,
+      "description": "Eng anliegende Rüstung mit Halterung für ein Cyberdeck. Kann unter Kleidung getragen werden; Schutz wie eine leichte Panzerjacke, aber deutlich teurer.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -206,7 +214,8 @@
       "sp": 12,
       "penalty": 2,
       "cost": 100,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 4,
+      "description": "Mittlere Panzerjacke für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -219,7 +228,8 @@
       "sp": 12,
       "penalty": 2,
       "cost": 100,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 3,
+      "description": "Verstärkte Panzerjacke mit festen Platten. Mehr Schutz, aber Abzüge auf REF, GES und BEW.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -232,7 +242,8 @@
       "sp": 13,
       "penalty": 2,
       "cost": 500,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 5,
+      "description": "Schwere Panzerjacke für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -245,7 +256,8 @@
       "sp": 13,
       "penalty": 2,
       "cost": 500,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 4,
+      "description": "Dichte, mehrlagige Panzerung. Deutlich als Rüstung erkennbar; Abzüge auf REF, GES und BEW.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -258,7 +270,8 @@
       "sp": 15,
       "penalty": 4,
       "cost": 500,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 5,
+      "description": "Flak-Rüstung für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -271,7 +284,8 @@
       "sp": 15,
       "penalty": 4,
       "cost": 500,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 4,
+      "description": "Massive Schutzkleidung für gefährliche Einsätze. Auffälliger Kampfauftritt und starke Attributabzüge.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -284,7 +298,8 @@
       "sp": 18,
       "penalty": 4,
       "cost": 5000,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 5,
+      "description": "Metalgear für den Kopf. Auffälliger als die entsprechende Körperrüstung.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {
@@ -297,7 +312,8 @@
       "sp": 18,
       "penalty": 4,
       "cost": 5000,
-      "description": "Schützt den ausgewählten Körperbereich.",
+      "conspicuousness": 4,
+      "description": "Schwere Gefechtspanzerung. Als militärische Ausrüstung erkennbar; sehr hoher Schutz und starke Attributabzüge.",
       "reference": "Grundregelwerk S. 96–97, 350"
     },
     {

@@ -36,12 +36,13 @@ export function createGroupService(file,rules) {
         if(body.revision!==entry.revision)throw Error('Charakter inzwischen geändert. Bitte aktualisieren.');
         if(path==='/status'){
           if(typeof body.dead!=='boolean')throw Error('Ungültiger Status.');
-          entry.dead=body.dead;entry.revision++;entry.character.groupRevision=entry.revision;entry.updatedAt=new Date().toISOString();
+          entry.dead=body.dead;
         }else{
           const p=body.input;if(!p||typeof p!=='object'||Array.isArray(p)||JSON.stringify(p).length>5000)throw Error('Ungültiger Erholungsplan.');
           // Only planning inputs; no arbitrary client-supplied computed prices.
           entry.recoveryInput=Object.fromEntries(['care','procedures','dv','extraDays','extraCost','stay','nights','stabilized'].filter(k=>Object.hasOwn(p,k)).map(k=>[k,p[k]]));
         }
+        entry.revision++;entry.character.groupRevision=entry.revision;entry.updatedAt=new Date().toISOString();
         await save(data);return {entry};
       }
       throw Error('Unbekannter Gruppen-Vorgang.');

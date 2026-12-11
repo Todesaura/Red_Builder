@@ -130,3 +130,21 @@ test('Fernkampf und Nahkampf sind für jede Rolle getrennt, vollständig und auf
   }
   assert.equal(pdf.getPageCount(),20);
 });
+
+test('Beide Cheatsheets zeigen Kopf/Körper ohne getragene Rüstung, auch im Hochformat ohne Überlauf',async()=>{
+ for(const [implant,protection] of [[null,0],['skin-weave',7],['subdermal-armor',11]]){
+  const c=completeCharacter();
+  for(const slot of ['head','body']){const id='armor-light-jack-'+slot;assert.ok(buyEquipment(c,rules,id).ok);equipArmor(c,rules,slot,id);}
+  if(implant)c.cyberware.items=[{id:'implant-1',catalogId:implant,location:'external',parent:null}];
+  const data=characterSheetData(c,rules),before=structuredClone(data);
+  for(const mode of ['ranged','portrait','melee']){
+   const pdf=await PDFDocument.create();pdf.registerFontkit(fontkit);const font=await pdf.embedFont(fontBytes),drawn=[];
+   const addPage=pdf.addPage.bind(pdf);pdf.addPage=(...args)=>{const page=addPage(...args),draw=page.drawText.bind(page);page.drawText=(value,options)=>{drawn.push({value,...options,width:page.getWidth()});draw(value,options);};return page;};
+   (mode==='melee'?drawCombatCheatsheet:drawCheatsheet)(pdf,data,{font,rgb,text:String,preferPortrait:mode==='portrait'});
+   const header=drawn.find(row=>row.value.includes('(ohne Rüstung'));
+   assert.ok(header,mode);assert.ok(header.value.includes(`Kopf / Körper 11 / 11 (ohne Rüstung ${protection} / ${protection})`));
+   assert.ok(header.x+header.font.widthOfTextAtSize(header.value,header.size)<=header.width-20,mode);
+   assert.ok(header.size>=8,mode);assert.deepEqual(data,before);
+  }
+ }
+});

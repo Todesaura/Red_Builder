@@ -2,6 +2,7 @@ import {INJURY_STATUS} from './campaign-rules.js?v=shopping1';
 import {attachmentRuleText} from './weapon-attachments.js?v=shopping1';
 // Presentation only: use evaluated bases; never apply an effect to character state.
 import { NET_SUPPORT_SUMMARIES } from './netrunner-german.js';
+import {pharmaceuticalReference} from './pdf-special-moves.js?v=referencefix1';
 const roll = value => `**${value} + 1W10**`;
 const skill = (data,id) => data.skills.find(s=>s.id===id)?.base ?? 0;
 const stat = (data,id) => data.attributes[id].effective;
@@ -35,7 +36,7 @@ export function roleReference(data) {
         `Medizintechnik: ${medical?roll(stat(data,'TECH')+medical)+' (Technik + '+m.pharma+' Pharmazeutik + '+m.cryo+' Kryotechnik)':'nicht erlernt'}.`,
         ...data.roleDetails.filter(value=>value.startsWith('Bekannte Pharma')).map(value=>value+'.'),
         `Pharmazeutik erschließt Präparate; Kryotechnik Stasis in Kryopumpe/-tank. Erste Hilfe bleibt ${roll(s('first-aid'))}; Medizinrang nicht addieren.`
-      ])];
+      ]),...pharmaceuticalReference(data)];
     }
     case 'rockerboy': return [section(title,[
       `Fans gewinnen: ${roll(r)} gegen Schwierigkeit; außerhalb des Kampfes, nur Personen, die dich nicht ablehnen.`,
@@ -98,7 +99,7 @@ function netReference(data) {
       check('Wegfinder (Aufbau)', 'net-program-see-ya'),
       check('Verschleiern (Spuren)', 'net-program-eraser'),
       `Datei identifizieren, Knoten kontrollieren, Zugang scannen: ${roll(r)}. **Über** Schwierigkeit; keine Attribute addieren.`,
-      `**Je 1 Netz-Aktion:** Ein-/Ausloggen, Fähigkeit, Programm an/aus. Virus: unten; Wirkung, Schwierigkeit, Aktionszahl mit Spielleitung.`
+      `**Je 1 Netz-Aktion:** Ein-/Ausloggen, gewöhnliche Fähigkeit, Programm an/aus. **Virus:** auf dem untersten Stockwerk eine Änderung der Architektur hinterlassen; Wirkung, Schwierigkeit und benötigte Netz-Aktionen mit der Spielleitung festlegen, dann ${roll(r)} gegen diese Schwierigkeit. Keine pauschale Ein-Aktions-Garantie.`
     ]),
     section('NETZKAMPF / GEGENWÜRFE',[
       `Angriffsprogramm: **eigene Basis + 1W10** (siehe Programme). Gegen Programm: Verteidigung + 1W10; gegen Netrunner: Schnittstelle + 1W10. Gleichstand verteidigt; kein Ausweichen.`,
@@ -134,7 +135,7 @@ export function equipmentReference(data) {
     const effects=e.definition.effects??[];
     const conditional=effects.some(effect=>effect.type==='situational');
     const fixed=effects.some(effect=>['skill','derived','permanent','armor'].includes(effect.type));
-    const detail=e.definition.id==='sandevistan'?`Aktiv: Initiative **${data.derived.initiative+3} + 1W10**, 1 Minute; 1 Stunde Abklingzeit.`:e.definition.description;
+    const detail=e.definition.id==='sandevistan'?`**Aktivieren: 1 Aktion.** Initiative **${data.derived.initiative+3} + 1W10** bei Würfen in der nächsten Minute; danach 1 Stunde Abklingzeit. Ändert einen bereits gewürfelten Initiativewert nicht nachträglich.`:e.definition.description;
     return `**${e.definition.name} / ${conditional?'bedingt, nicht eingerechnet':fixed?'passiv, bereits enthalten':'Funktion'}:** ${detail}`;
   }))]:[];
 }
@@ -183,7 +184,7 @@ export function quickReferenceColumns(data) {
   const columns=[[
     section('DEIN ZUG / AKTIONEN',[
       `**1 Bewegungsaktion (${move} m) + 1 Aktion**. Rennen statt Aktion: nochmals **${move} m**; Bewegung aufteilbar. Initiative: höher zuerst, Gleichstand neu würfeln.`,
-      '**Aktion:** Angriff, Nachladen, Aufstehen, Stabilisieren, Fertigkeit. Zugängliche Waffe ziehen/fallen lassen: frei.',
+      '**Aktion:** Angriff, Nachladen, Aufstehen, Stabilisieren, Fertigkeit. **Waffe vom Boden aufheben: 1 Aktion.** Zugängliche Waffe am Körper ziehen oder gehaltene Waffe fallen lassen: frei.',
       `Glück: **${data.derived.luck} Punkte pro Sitzung**. Hausregel: **Vor dem Wurf ankündigen**, **nach dem Wurf** entscheiden, wie viele Punkte du ausgibst. Mehrere Punkte zugleich möglich, je +1. Kein Glück bei Todesrettungen. Natürliche 10: +1W10, 1: -1W10; keine Kette.`
     ]),
     section('FERNKAMPF / VERTEIDIGEN',[

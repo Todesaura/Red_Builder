@@ -1,12 +1,40 @@
-import {drawPawn, PAWN_HEIGHT_MM} from './pdf-pawn.js?v=pawnbase1';
-import {loadPdfAsset, FONT_URL, wrapPdfText} from './pdf-character.js';
+import {pdfTheme,drawPdfHeader,numberPdfPages} from './pdf-theme.js?v=pdftheme1';
+import {drawPawn, PAWN_HEIGHT_MM} from './pdf-pawn.js?v=pdftheme1';
+import {loadPdfAsset, FONT_URL, wrapPdfText} from './pdf-character.js?v=pdftheme1';
+import {drawEnemyStatSheets,ENEMY_STAT_CARDS_PER_PAGE} from './pdf-enemy-stats.js?v=pdftheme1';
+import {ENEMY_PROFILES} from './enemy-profiles.js?v=enemies5';
+export {ENEMY_STAT_CARDS_PER_PAGE};
 
 export const ENEMY_TYPES = [
   {id:'boostganger', name:'Boostganger', weapon:'Pistole'},
   {id:'street-ganger', name:'Straßenganger', weapon:'Maschinenpistole'},
   {id:'gang-veteran', name:'Gang-Veteran', weapon:'Sturmgewehr'},
-  {id:'sniper', name:'Scharfschütze', weapon:'Scharfschützengewehr'}
-].map(type => ({...type, portraits:Array.from({length:6}, (_, index) => `data/enemies/${type.id}-${index+1}.jpg`)}));
+  {id:'sniper', name:'Scharfschütze', weapon:'Scharfschützengewehr'},
+  {id:'scavenger',name:'Plünderer',weapon:'Mittlere Pistole'},
+  {id:'knife-mugger',name:'Messerstecher',weapon:'Kampfmesser'},
+  {id:'scrapyard-bruiser',name:'Schrottplatz-Schläger',weapon:'Brecheisen'},
+  {id:'security-guard',name:'Wachposten',weapon:'Schwere Pistole'},
+  {id:'gang-breacher',name:'Gang-Stürmer',weapon:'Schrotflinte'},
+  {id:'gang-enforcer',name:'Gang-Vollstrecker',weapon:'Schwert'},
+  {id:'corporate-trooper',name:'Konzernsoldat',weapon:'Sturmgewehr'},
+  {id:'elite-sniper',name:'Elite-Scharfschütze',weapon:'Scharfschützengewehr'},
+  {id:'assault-specialist',name:'Sturmtruppen-Spezialist',weapon:'Schwere MP'},
+  {id:'mercenary-commander',name:'Söldner-Kommandant',weapon:'Sturmgewehr'},
+  {id:'cyberpsycho-berserker',name:'Cyberpsycho-Berserker',weapon:'Mantisklingen'},
+  {id:'cyberpsycho-gunner',name:'Cyberpsycho-Schütze',weapon:'Schwere MP'},
+  {id:'cyberpsycho-stalker',name:'Cyberpsycho-Jäger',weapon:'Monodraht'},
+  {id:'police-officer',name:'Polizeistreife',weapon:'Dienstpistole'},
+  {id:'maxtac-operator',name:'MaxTac-Operator',weapon:'Sturmgewehr'},
+  {id:'vip',name:'VIP',weapon:'Notfallpistole'},
+  {id:'bodyguard',name:'Bodyguard',weapon:'Pistole & Schlagstock'},
+  {id:'doorman',name:'Türsteher',weapon:'Schlagstock & Handgemenge'},
+  {id:'ceiling-autogun',name:'Decken-Autogun',weapon:'Sturmgewehr',machine:true},
+  {id:'floor-autogun',name:'Standgeschütz',weapon:'Schwere MP',machine:true},
+  {id:'ground-drone',name:'Bodendrohne',weapon:'Schwere MP',machine:true},
+  {id:'mini-air-drone',name:'Bewaffnete Flugdrohne',weapon:'Sehr schwere Pistole',machine:true},
+  {id:'air-swarm',name:'Drohnenschwarm',weapon:'Nanodraht-Schneidflächen',machine:true}
+].map(type => ({...type, portraits:[`data/enemies/${type.id}-portrait.jpg`,
+  ...(['boostganger','street-ganger','gang-veteran','sniper'].includes(type.id)?Array.from({length:6}, (_, index) => `data/enemies/${type.id}-${index+1}.jpg`):Array.from({length:4},(_,index)=>`data/enemies/${type.id}-portrait-${index+2}.jpg`))]}));
 const columns = 8;
 const rows = Math.floor((297 - 20 - 5) / (PAWN_HEIGHT_MM + 4));
 export const PAWNS_PER_PAGE = columns * rows;
@@ -22,29 +50,36 @@ export function selectedEnemyPawns(quantities) {
     }
   }
   if (!pawns.length) throw new Error('Wähle mindestens eine Figur aus.');
-  if (pawns.length > 120) throw new Error('Bitte höchstens 120 Figuren pro PDF auswählen.');
+  if (pawns.length > 200) throw new Error('Bitte höchstens 200 Figuren pro PDF auswählen.');
   return pawns;
 }
 
 export async function generateEnemyPawns(quantities, options = {}) {
   const pawns = selectedEnemyPawns(quantities);
-  const [pdfLib, {default:fontkit}, fontBytes] = await Promise.all([
+  const includeStats=options.includeStats!==false;
+  const json=async name=>JSON.parse(new TextDecoder().decode(await loadPdfAsset(new URL('../data/'+name+'.json',import.meta.url))));
+  const needsCyberware=includeStats&&pawns.some(pawn=>ENEMY_PROFILES[pawn.id].cyberWeapon);
+  const [pdfLib, {default:fontkit}, fontBytes, equipmentRules, skillRules, cyberwareRules] = await Promise.all([
     import('../vendor/pdf-lib/pdf-lib.esm.min.js'), import('../vendor/fontkit/fontkit.es.min.js'),
-    options.fontBytes ?? loadPdfAsset(FONT_URL)
+    options.fontBytes ?? loadPdfAsset(FONT_URL),
+    includeStats?(options.equipmentRules??json('equipment')):null,
+    includeStats?(options.skillRules??json('skills')):null,
+    needsCyberware?(options.cyberwareRules??json('cyberware')):null
   ]);
   const pdf = await pdfLib.PDFDocument.create();
   pdf.registerFontkit(fontkit);
   const font = await pdf.embedFont(fontBytes, {subset:true});
+  const {bold}=pdfTheme(pdf,pdfLib.rgb);
   const images = new Map();
   await Promise.all([...new Set(pawns.map(pawn => pawn.portrait))].map(async portrait => {
     const bytes = options.portraitBytes?.[portrait] ?? await loadPdfAsset(new URL('../'+portrait, import.meta.url));
-    images.set(portrait, await pdf.embedJpg(bytes));
+    images.set(portrait, await (portrait.endsWith('.png')?pdf.embedPng(bytes):pdf.embedJpg(bytes)));
   }));
   const pageCount = Math.ceil(pawns.length / PAWNS_PER_PAGE);
   for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
     const page = pdf.addPage([mm(210), mm(297)]);
-    page.drawText('GEGNERFIGUREN - RED//BUILDER', {x:mm(5), y:mm(290), size:11, font});
-    page.drawText('100 % / tatsächliche Größe drucken | Ausschneiden, mittig falten | '+(pageIndex+1)+' / '+pageCount, {x:mm(5), y:mm(285), size:8, font});
+    drawPdfHeader(page,'GEGNERFIGUREN',{font,bold,rgb:pdfLib.rgb,margin:mm(5),compact:true});
+    page.drawText('100 % / tatsächliche Größe drucken | Ausschneiden, mittig falten', {x:mm(5), y:mm(285), size:8, font});
     pawns.slice(pageIndex * PAWNS_PER_PAGE, (pageIndex+1) * PAWNS_PER_PAGE).forEach((pawn, index) => {
       drawPawn(page, images.get(pawn.portrait), pawn.name+' '+pawn.number, {
         ...pdfLib, font, wrap:wrapPdfText, heading:false,
@@ -53,7 +88,9 @@ export async function generateEnemyPawns(quantities, options = {}) {
       });
     });
   }
-  pdf.setTitle('Gegnerfiguren - RED//BUILDER');
+  const statLayouts=includeStats?drawEnemyStatSheets(pdf,pawns,images,{equipmentRules,skillRules,cyberwareRules},{font,rgb:pdfLib.rgb}):[];
+  pdf.setTitle(includeStats?'Gegnerfiguren und Werteblätter - RED//BUILDER':'Gegnerfiguren - RED//BUILDER');
   pdf.setAuthor('RED//BUILDER');
-  return {bytes:await pdf.save(), filename:'RED-BUILDER-Gegnerfiguren.pdf'};
+  numberPdfPages(pdf,{font,rgb:pdfLib.rgb});
+  return {bytes:await pdf.save(), filename:includeStats?'RED-BUILDER-Gegner-und-Werteblaetter.pdf':'RED-BUILDER-Gegnerfiguren.pdf',statLayouts};
 }

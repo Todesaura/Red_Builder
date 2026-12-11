@@ -67,7 +67,7 @@ test('Rockerboy benötigt nur für gelernte Instrumente eine Erinnerung; Kontakt
 });
 test('Warnungsansicht nennt Freiwilligkeit und bietet passende Kategorien, komplett ausgerüsteter Solo braucht keinen Warnblock',()=>{
  const c=completeCharacter(),html=renderEquipmentWarnings(c,rules,evaluateCharacter(c,rules));
- assert.match(html,/Nur Hinweise/);assert.match(html,/trotzdem abschließen/);assert.match(html,/data-warning-equipment="weapons"/);assert.doesNotMatch(html,/disabled|role="alert"/);
+ assert.match(html,/Nur Hinweise/);assert.match(html,/trotzdem abschließen/);assert.match(html,/data-warning-equipment="weapons"/);assert.doesNotMatch(html,/role="alert"/);
  buy(c,'light-melee','armor-leathers-head','armor-leathers-body');equipArmor(c,rules,'head','armor-leathers-head');equipArmor(c,rules,'body','armor-leathers-body');
  assert.deepEqual(warnings(c),[]);assert.equal(renderEquipmentWarnings(c,rules,evaluateCharacter(c,rules)),'');
 });

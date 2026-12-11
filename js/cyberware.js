@@ -19,75 +19,118 @@ export function validateCyberware(input, config) {
   return { items, limit: input.limit, removed };
 }
 
-export function installationErrors(plan, config, stats = {}) {
+function assessInstallation(plan, config, stats = {}) {
+  const invalid = new Set();
   const errors = [];
   const definitions = new Map((config?.items ?? []).map(item => [item.id, item]));
   const used = new Map();
   const ids = new Set();
   for (const item of plan.items) {
     const definition = definitions.get(item.catalogId);
-    if (!definition) { errors.push('Unbekannte Cyberware.'); continue; }
+    if (!definition) { invalid.add(item.id); errors.push('Unbekannte Cyberware.'); continue; }
+    const fail = message => { invalid.add(item.id); errors.push(message); };
     const prefix = `${definition.name}: `;
-    if (ids.has(item.id)) errors.push(prefix + 'Doppelte Installations-ID.');
+    if (ids.has(item.id)) fail(prefix + 'Doppelte Installations-ID.');
     ids.add(item.id);
-    if (definition.requirements?.uniquePerLocation && plan.items.some(other => other.id !== item.id && other.catalogId === item.catalogId && other.location === item.location)) errors.push(prefix + 'Nur einmal pro Arm installierbar.');
-    if (definition.categoryReview) errors.push(prefix + 'Kategorie muss vor der Installation geprüft werden.');
-    if (definition.unavailable) errors.push(prefix + definition.unavailable);
-    if (!definition.installationSlots.includes(item.location)) errors.push(prefix + 'Dieser Installationsbereich ist nicht zulässig.');
-    if (definition.requirements?.requires?.some(id => !plan.items.some(other => other.catalogId === id))) errors.push(prefix + 'Ein erforderliches Basisimplantat fehlt.');
+    if (definition.requirements?.uniquePerLocation && plan.items.some(other => other.id !== item.id && other.catalogId === item.catalogId && other.location === item.location)) fail(prefix + 'Nur einmal pro Arm installierbar.');
+    if (definition.categoryReview) fail(prefix + 'Kategorie muss vor der Installation geprüft werden.');
+    if (definition.unavailable) fail(prefix + definition.unavailable);
+    if (!definition.installationSlots.includes(item.location)) fail(prefix + 'Dieser Installationsbereich ist nicht zulässig.');
+    if (definition.requirements?.requires?.some(id => !plan.items.some(other => other.catalogId === id))) fail(prefix + 'Ein erforderliches Basisimplantat fehlt.');
     for (const [stat, minimum] of Object.entries(definition.requirements?.minimumStats ?? {})) {
-      if (!Number.isFinite(stats[stat]) || stats[stat] < minimum) errors.push(prefix + `${stat} muss mindestens ${minimum} betragen.`);
+      if (!Number.isFinite(stats[stat]) || stats[stat] < minimum) fail(prefix + `${stat} muss mindestens ${minimum} betragen.`);
     }
-    if (definition.requirements?.exclusive && plan.items.some(other => other.id !== item.id && definitions.get(other.catalogId)?.requirements?.exclusive === definition.requirements?.exclusive)) errors.push(prefix + 'Mit einer anderen gewählten Komponente inkompatibel.');
-    if (definition.requirements?.incompatible?.some(id => plan.items.some(other => other.id !== item.id && other.catalogId === id)) || plan.items.some(other => other.id !== item.id && definitions.get(other.catalogId)?.requirements?.incompatible?.includes(item.catalogId))) errors.push(prefix + 'Diese Kombination ist nicht zulässig.');
+    if (definition.requirements?.exclusive && plan.items.some(other => other.id !== item.id && definitions.get(other.catalogId)?.requirements?.exclusive === definition.requirements?.exclusive)) fail(prefix + 'Mit einer anderen gewählten Komponente inkompatibel.');
+    if (definition.requirements?.incompatible?.some(id => plan.items.some(other => other.id !== item.id && other.catalogId === id)) || plan.items.some(other => other.id !== item.id && definitions.get(other.catalogId)?.requirements?.incompatible?.includes(item.catalogId))) fail(prefix + 'Diese Kombination ist nicht zulässig.');
     let capacity = config?.locations.find(location => location.id === item.location)?.capacity ?? 0;
     let container = item.location;
     if (definition.foundation) {
-      if (item.parent !== null) errors.push(prefix + 'Ein Basisimplantat kann keine eigene Basis haben.');
-      if (plan.items.some(other => other.id !== item.id && other.location === item.location && definitions.get(other.catalogId)?.foundation)) errors.push(prefix + 'Dieser Bereich hat bereits ein Basisimplantat.');
+      if (item.parent !== null) fail(prefix + 'Ein Basisimplantat kann keine eigene Basis haben.');
+      if (plan.items.some(other => other.id !== item.id && other.location === item.location && definitions.get(other.catalogId)?.foundation)) fail(prefix + 'Dieser Bereich hat bereits ein Basisimplantat.');
     } else if (definition.requirements?.parentType) {
       const parent = plan.items.find(other => other.id === item.parent);
       const base = definitions.get(parent?.catalogId);
       if (item.parent === null && definition.requirements.allowNatural) {
-        if (plan.items.some(other => other.id !== item.id && other.location === item.location)) errors.push(prefix + 'In einer natürlichen Gliedmaße muss diese Option allein bleiben.');
+        if (plan.items.some(other => other.id !== item.id && other.location === item.location)) fail(prefix + 'In einer natürlichen Gliedmaße muss diese Option allein bleiben.');
       } else {
-        if (!parent || base?.foundation !== definition.requirements?.parentType || parent.location !== item.location || parent.id === item.id) errors.push(prefix + 'Wähle ein passendes Basisimplantat im selben Bereich.');
+        if (!parent || base?.foundation !== definition.requirements?.parentType || parent.location !== item.location || parent.id === item.id) fail(prefix + 'Wähle ein passendes Basisimplantat im selben Bereich.');
         capacity = base?.capacity ?? 0;
         container = item.parent;
       }
-    } else if (item.parent !== null) errors.push(prefix + 'Hier ist kein Basisimplantat vorgesehen.');
-    if (definition.requirements?.naturalLimbOnly && plan.items.some(other => other.id !== item.id && other.location === item.location)) errors.push(prefix + 'Diese Option muss die einzige Cyberware in dieser natürlichen Gliedmaße bleiben.');
+    } else if (item.parent !== null) fail(prefix + 'Hier ist kein Basisimplantat vorgesehen.');
+    if (definition.requirements?.naturalLimbOnly && plan.items.some(other => other.id !== item.id && other.location === item.location)) fail(prefix + 'Diese Option muss die einzige Cyberware in dieser natürlichen Gliedmaße bleiben.');
     const slots = definition.foundation ? 0 : definition.slots ?? 1;
-    used.set(container, { used: (used.get(container)?.used ?? 0) + slots, capacity });
+    used.set(container, { members: [...(used.get(container)?.members ?? []), { id:item.id, slots }], capacity });
   }
-  for (const { used: count, capacity } of used.values()) if (count > capacity) errors.push(`Kapazität überschritten: ${count} von ${capacity} Plätzen belegt.`);
+  const pruneDependencies = () => {
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const item of plan.items) {
+        if (invalid.has(item.id)) continue;
+        const requires = definitions.get(item.catalogId)?.requirements?.requires ?? [];
+        if (invalid.has(item.parent) || requires.some(id => !plan.items.some(other => other.catalogId === id && !invalid.has(other.id)))) {
+          invalid.add(item.id); changed = true;
+          errors.push(`${definitions.get(item.catalogId)?.name}: Ein erforderliches Basisimplantat ist ungültig.`);
+        }
+      }
+    }
+  };
+  pruneDependencies();
+  for (const { members, capacity } of used.values()) {
+    const valid = members.filter(item => !invalid.has(item.id));
+    const count = valid.reduce((sum,item) => sum + item.slots, 0);
+    if (count > capacity) {
+      valid.filter(item => item.slots > 0).forEach(item => invalid.add(item.id));
+      errors.push(`Kapazität überschritten: ${count} von ${capacity} Plätzen belegt.`);
+    }
+  }
+  pruneDependencies();
   const cost = plan.items.reduce((sum, item) => sum + (definitions.get(item.catalogId)?.cost ?? 0), 0);
   if (plan.limit !== null && cost > plan.limit) errors.push(`Dein eigenes Planungslimit wird um ${cost - plan.limit} eb überschritten.`);
-  return [...new Set(errors)];
+  return { errors:[...new Set(errors)], invalid };
+}
+
+export function installationErrors(plan, config, stats = {}) {
+  return assessInstallation(plan, config, stats).errors;
 }
 
 export function evaluateCyberware(character, rules, stats) {
   const plan = character.cyberware ?? createCyberware();
   const config = rules.cyberwareRules;
-  const errors = installationErrors(plan, config, stats);
+  const { errors, invalid } = assessInstallation(plan, config, stats);
   const entries = plan.items.map(item => ({ ...item, definition: config?.items.find(definition => definition.id === item.catalogId) })).filter(item => item.definition);
   const start = stats.EMP === null ? null : stats.EMP * 10;
-  // Invalid plans never contribute effects to the central calculation.
-  const active = errors.length ? [] : entries;
+  // Invalid implants and their dependants do not suppress unrelated installations.
+  const active = entries.filter(item => !invalid.has(item.id));
   const pastLoss = (plan.removed ?? []).reduce((sum, item) => sum + (config?.items.find(definition => definition.id === item.catalogId)?.humanity ?? 0), 0);
   const loss = pastLoss + active.reduce((sum, item) => sum + item.definition.humanity, 0);
   const depression = active.reduce((sum, item) => sum + item.definition.maxHumanityLoss, 0);
   const maximum = start === null ? null : Math.max(0, start - depression);
   const current = start === null ? null : Math.min(maximum, start - loss + (character.campaign?.humanityAdjustment??0));
-  const effectEntries = active.filter(item=>![item.id,item.parent].some(id=>(character.campaign?.cyberDamaged??[]).includes(id))).flatMap(item => (item.definition.effects ?? []).map(effect => ({ ...effect, label: item.definition.name, source: item.definition.source })));
-  const effects = effectEntries.filter((effect,index)=>!effect.nonStacking || effectEntries.findIndex(other=>other.type===effect.type && other.target===effect.target && other.label===effect.label)===index);
-  if (active.filter(item => item.definition.lightTattoo).length >= 3) effects.push({ type: 'skill', target: 'wardrobe-style', value: 2, label: 'Mindestens drei Light-Tattoo-Installationen', source: 'Must Have Cyberware Deals, S. 3; Grundregelwerk S. 358' });
-  if (active.some(item => item.catalogId === 'chemskin') && active.some(item => item.catalogId === 'techhair')) effects.push({ type: 'skill', target: 'personal-grooming', value: 2, label: 'Chemskin und Techhair', source: 'Grundregelwerk S. 358' });
+  const damaged = new Set(character.campaign?.cyberDamaged ?? []);
+  let functionalEntries = active.filter(item => !damaged.has(item.id));
+  // Dependencies must work too, including multi-level parent chains.
+  for (let changed = true; changed;) {
+    const available = new Set(functionalEntries.map(item => item.id));
+    const next = functionalEntries.filter(item => (!item.parent || available.has(item.parent)) &&
+      !(item.definition.requirements?.requires ?? []).some(id => !functionalEntries.some(other => other.catalogId === id)));
+    changed = next.length !== functionalEntries.length; functionalEntries = next;
+  }
+  const seenEffects = new Set(), effects = [];
+  for (const item of functionalEntries) for (const effect of item.definition.effects ?? []) {
+    const key = `${item.catalogId}:${effect.type}:${effect.target}`;
+    if (seenEffects.has(key) && (!effect.stackable || effect.nonStacking)) continue;
+    seenEffects.add(key);
+    effects.push({ ...effect, label:item.definition.name, source:item.definition.source });
+  }
+  if (functionalEntries.filter(item => item.definition.lightTattoo).length >= 3) effects.push({ type: 'skill', target: 'wardrobe-style', value: 2, label: 'Mindestens drei Light-Tattoo-Installationen', source: 'Must Have Cyberware Deals, S. 3; Grundregelwerk S. 358' });
+  if (functionalEntries.some(item => item.catalogId === 'chemskin') && functionalEntries.some(item => item.catalogId === 'techhair')) effects.push({ type: 'skill', target: 'personal-grooming', value: 2, label: 'Chemskin und Techhair', source: 'Grundregelwerk S. 358' });
   const duplicateWarnings=(config?.items??[]).filter(d=>d.requirements?.maxInstalled&&entries.filter(e=>e.catalogId===d.id).length>d.requirements.maxInstalled).map(d=>`${d.name} ist mehrfach eingebaut. Entferne überzählige Exemplare; erlaubt: ${d.requirements.maxInstalled}.`);
   const warnings = current !== null && current < 10 ? ['EMP ist auf 0 gesunken. Kläre Cyberpsychose und Spielbarkeit mit deiner Spielleitung.'] : [];
   warnings.push(...duplicateWarnings);
   const removed = (plan.removed ?? []).map(item => ({ ...item, definition: config?.items.find(definition => definition.id === item.catalogId) })).filter(item => item.definition);
-  return { canUndoPurchases:canUndoCyberwarePurchase(character), entries, removed, errors, warnings, effects, loss, depression, start, maximum, current,
+  return { canUndoPurchases:canUndoCyberwarePurchase(character), entries, activeEntries:active, functionalEntries, removed, errors, warnings, effects, loss, depression, start, maximum, current,
     empathy: current === null ? null : Math.max(0, Math.floor(current / 10)),
     adjustment:character.campaign?.humanityAdjustment??0, cost: entries.reduce((sum, item) => sum + item.definition.cost, 0), limit: plan.limit };
 }

@@ -38,10 +38,10 @@ export function characterSheetData(character, rules, state = {}) {
   const check = characterSheetReadiness(character, rules, state);
   if (!check.ready) throw new Error(check.errors.join(' '));
   const c = check.character, v = check.evaluated;
-  const inventory = c.equipment.items.map(entry => {
+  const inventory = c.equipment.items.flatMap(entry => {
     const raw=rules.equipmentRules.items.find(item=>item.id===entry.catalogId);
-    const definition=raw.kind==='weapon'?weaponConfiguration(c,raw):raw;
-    return {...entry,definition:definition.netrunner?{...definition,description:netrunnerStats(definition)+'. '+definition.description}:definition};
+    if(raw.kind==='weapon')return Array.from({length:entry.quantity},(_,weaponIndex)=>({...entry,quantity:1,weaponIndex,definition:weaponConfiguration(c,raw,weaponIndex,v.cyberware.functionalEntries)}));
+    return [{...entry,definition:raw.netrunner?{...raw,description:netrunnerStats(raw)+'. '+raw.description}:raw}];
   });
   const ability = ROLE_ABILITIES[c.role];
   const roleDetails = (ROLE_POOLS[c.role]?.fields ?? []).filter(([id])=>c.rolePoints[c.role][id]>0).map(([id,label,cost]) => `${label}: ${c.rolePoints[c.role][id]} (${c.rolePoints[c.role][id] * cost} Punkte)`);
@@ -53,7 +53,7 @@ export function characterSheetData(character, rules, state = {}) {
     livingCosts:livingCosts(c), clothing:inventory.filter(i=>i.definition.category==='clothing'), fashionware:v.cyberware.entries.filter(i=>i.definition.funding==='fashion'), hometown:c.skills.hometown, nativeLanguage:c.skills.nativeLanguage.name, lifepath:v.lifepath.entries, roleDetails,
     roleState:v.roleAbilities.state, roleBonuses:v.roleAbilities.bonuses,
     weapons:[...installedCyberWeapons(c,rules,v).map(e=>({quantity:e.quantity,definition:e.item})),...inventory.filter(item => ['weapon','grenade'].includes(item.definition.kind)),...secondaryWeapons(c,rules).map(e=>({quantity:e.quantity,definition:e.item}))],
-    weaponAttachments:inventory.filter(e=>attachmentList(c,e.catalogId).length).map(e=>({weapon:e.definition,quantity:e.quantity,attachments:attachmentList(c,e.catalogId)})),
+    weaponAttachments:inventory.filter(e=>attachmentList(c,e.catalogId,e.weaponIndex).length).map(e=>({weapon:e.definition,quantity:e.quantity,attachments:attachmentList(c,e.catalogId,e.weaponIndex)})),
     grenades:inventory.filter(e=>e.definition.kind==='grenade'), ammo:inventory.filter(item => item.definition.kind === 'ammo'),
     netWeapons:netIntegrityWeapons(inventory,c.role,v.roleAbilities.rank), netPrograms:inventory.filter(item=>item.definition.netrunner?.group==='programs'),
     equipment:inventory.filter(item => !['weapon','ammo','grenade'].includes(item.definition.kind)), custom:c.equipment.custom, cyberware:v.cyberware.entries,

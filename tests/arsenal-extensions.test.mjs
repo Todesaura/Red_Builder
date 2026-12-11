@@ -33,19 +33,19 @@ test('Aufsätze prüfen Geld, Positionen und drei Montageplätze ohne Teiländer
  const saved=structuredClone(c);assert.equal(addWeaponAttachment(c,low,'assault-rifle','smartgun').ok,false);assert.deepEqual(c,saved);
 });
 
-test('Mehrere Exemplare verrechnen Aufsatzkosten je Waffe und entfernen keine verwaisten Zuordnungen',()=>{
+test('Aufsatzkosten gelten nur für das gewählte Exemplar; Entfernen hinterlässt keine verwaisten Zuordnungen',()=>{
  const c=completeCharacter();buy(c,'heavy-pistol','heavy-pistol');
  assert.ok(addWeaponAttachment(c,rules,'heavy-pistol','extended-mag').ok);
- assert.equal(evaluateFunds(c,rules).spent,400);
+ assert.equal(evaluateFunds(c,rules).spent,300);
  assert.equal(weaponConfiguration(c,item('heavy-pistol')).magazine,16);
  removeEquipment(c,'heavy-pistol');assert.equal(evaluateFunds(c,rules).spent,200);assert.equal(c.equipment.attachments.length,1);
  removeEquipment(c,'heavy-pistol');assert.equal(evaluateFunds(c,rules).spent,0);assert.deepEqual(c.equipment.attachments,[]);
 });
 
-test('Erneuter Kombikauf berechnet Aufsätze und zwei vergrößerte Magazinfüllungen korrekt',()=>{
+test('Erneuter Kombikauf liefert eine unmodifizierte Waffe mit zwei Standardmagazinfüllungen',()=>{
  const c=completeCharacter();buy(c,'heavy-pistol');addWeaponAttachment(c,rules,'heavy-pistol','extended-mag');
- const bundle=weaponAmmoBundle(rules,'heavy-pistol',c);assert.equal(bundle.units,40);assert.equal(bundle.cost,240);
- const spent=evaluateFunds(c,rules).spent;assert.ok(buyWeaponWithAmmo(c,rules,'heavy-pistol').ok);assert.equal(evaluateFunds(c,rules).spent-spent,240);
+ const bundle=weaponAmmoBundle(rules,'heavy-pistol',c);assert.equal(bundle.units,20);assert.equal(bundle.cost,120);
+ const spent=evaluateFunds(c,rules).spent;assert.ok(buyWeaponWithAmmo(c,rules,'heavy-pistol').ok);assert.equal(evaluateFunds(c,rules).spent-spent,120);
 });
 
 test('Smartgun-Bonus gilt nur für verbundene zugeordnete Waffe; Zielfernrohr bleibt bedingt',()=>{

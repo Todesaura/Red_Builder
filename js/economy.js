@@ -1,5 +1,5 @@
 import { validateCustomEquipment, customEquipmentCost, MAX_CUSTOM_ITEMS } from './custom-equipment.js';
-import { ATTACHMENTS,validateAttachments,weaponConfiguration,attachmentList } from './weapon-attachments.js?v=shopping1';
+import { ATTACHMENTS,validateAttachments,expandedAttachments } from './weapon-attachments.js?v=shopping1';
 import {evaluateLoadout,isGrenade,LOADOUT_LIMITS} from './loadout-limits.js?v=shopping1';
 import {armorPurchaseError} from './armor.js?v=shopcompact1';
 export const createEquipment = () => ({ items: [], custom: [], attachments: [], armor: { head: null, body: null } });
@@ -30,7 +30,7 @@ export function evaluateFunds(character, rules) {
   const fashionCost = clothingCost + implants.filter(item => item.funding === 'fashion').reduce((sum, item) => sum + item.cost, 0);
   const cyberCost = implants.filter(item => item.funding !== 'fashion').reduce((sum, item) => sum + item.cost, 0);
   const customCost = customEquipmentCost(character);
-  const attachmentCost=(character.equipment?.attachments??[]).reduce((sum,e)=>sum+(ATTACHMENTS.find(a=>a.id===e.attachmentId)?.cost??0)*(character.equipment.items.find(i=>i.catalogId===e.weaponId)?.quantity??0),0);
+  const attachmentCost=expandedAttachments(character.equipment?.attachments,character.equipment?.items??[]).reduce((sum,e)=>sum+(ATTACHMENTS.find(a=>a.id===e.attachmentId)?.cost??0),0);
   const equipmentCost = customCost + attachmentCost + (character.equipment?.items ?? []).reduce((sum, item) => sum + (rules.equipmentRules?.items.find(definition => definition.id === item.catalogId)?.cost ?? 0) * item.quantity, 0);
   const fashionUsed = Math.min(allowance, fashionCost);
   const spent = cyberCost + equipmentCost - clothingCost + Math.max(0, fashionCost - allowance) + removalCost;
@@ -49,9 +49,11 @@ export function buyEquipment(character, rules, catalogId) {
   if(existing&&definition.category==='clothing')return {ok:false,error:'Dieses Kleidungsstück ist bereits in deinem Kleiderschrank. Jedes Teil kann nur einmal gekauft werden.'};
   if (existing?.quantity >= 99) return { ok: false, error: 'Du kannst höchstens 99 Stück mitnehmen.' };
   if (existing) existing.quantity++; else items.push({ catalogId, quantity: 1 });
-  const candidate={ ...character, equipment: { ...character.equipment, items } };
+  const attachments=expandedAttachments(character.equipment.attachments,character.equipment.items);
+  const candidate={ ...character, equipment: { ...character.equipment, items, attachments } };
   const errors = [...evaluateLoadout(candidate,rules).errors,...evaluateFunds(candidate, rules).errors];
   if (errors.length) return { ok: false, error: errors.join(' ') };
+  character.equipment.attachments = attachments;
   character.equipment.items = items;
   return { ok: true };
 }
@@ -69,7 +71,7 @@ export function useStreetDrug(character,rules,catalogId) {
 // Two magazine fills, rounded up to complete packs; bows receive 20 arrows.
 export function weaponAmmoBundle(rules, catalogId, character = null) {
   const definition = rules.equipmentRules?.items.find(item => item.id === catalogId && item.kind === 'weapon');
-  const weapon = character && definition ? weaponConfiguration(character,definition) : definition;
+  const weapon = definition;
   const ammo = rules.equipmentRules?.items.find(item => item.id === weapon?.ammoIds?.[0] && item.kind === 'ammo');
   if (!weapon || !ammo) return null;
   let quantity = Math.ceil((weapon.magazine ? weapon.magazine * 2 : 20) / ammo.units);
@@ -78,8 +80,7 @@ export function weaponAmmoBundle(rules, catalogId, character = null) {
     quantity=Math.min(quantity,Math.floor(remaining/ammo.units));
     if(quantity<1)return null;
   }
-  const fittings=character?attachmentList(character,catalogId).reduce((sum,a)=>sum+a.cost,0):0;
-  return { weapon, ammo, quantity, units: quantity * ammo.units, cost: weapon.cost + fittings + ammo.cost * quantity };
+  return { weapon, ammo, quantity, units: quantity * ammo.units, cost: weapon.cost + ammo.cost * quantity };
 }
 
 export function buyWeaponWithAmmo(character, rules, catalogId) {
@@ -93,11 +94,17 @@ export function buyWeaponWithAmmo(character, rules, catalogId) {
     if (!result.ok) return result;
   }
   character.equipment.items = candidate.equipment.items;
+  character.equipment.attachments = candidate.equipment.attachments;
   return { ok: true };
 }
-export function removeEquipment(character, catalogId) {
+export function removeEquipment(character, catalogId, weaponIndex = null) {
   const entry = character.equipment.items.find(item => item.catalogId === catalogId);
   if (!entry) return;
+  const removedIndex=weaponIndex??entry.quantity-1;
+  if(!Number.isInteger(removedIndex)||removedIndex<0||removedIndex>=entry.quantity)return;
+  character.equipment.attachments=expandedAttachments(character.equipment.attachments,character.equipment.items)
+    .filter(a=>a.weaponId!==catalogId||a.weaponIndex!==removedIndex)
+    .map(a=>a.weaponId===catalogId&&a.weaponIndex>removedIndex?{...a,weaponIndex:a.weaponIndex-1}:a);
   character.equipment.items = character.equipment.items
     .map(item => item.catalogId===catalogId?{...item,quantity:item.quantity-1}:item)
     .filter(item => item.quantity>0);
@@ -105,16 +112,16 @@ export function removeEquipment(character, catalogId) {
   if (!character.equipment.items.some(item => item.catalogId === catalogId)) for (const slot of ['head', 'body']) if (character.equipment.armor?.[slot] === catalogId) character.equipment.armor[slot] = null;
 }
 
-export function addWeaponAttachment(character,rules,weaponId,attachmentId) {
-  const attachments=[...(character.equipment.attachments??[]),{weaponId,attachmentId}];
+export function addWeaponAttachment(character,rules,weaponId,attachmentId,weaponIndex=0) {
+  const attachments=[...expandedAttachments(character.equipment.attachments,character.equipment.items),{weaponId,attachmentId,weaponIndex}];
   try {validateAttachments(attachments,character.equipment.items,rules);}catch(error){return {ok:false,error:error.message};}
   const candidate={...character,equipment:{...character.equipment,attachments}};
   const errors=[...evaluateLoadout(candidate,rules).errors,...evaluateFunds(candidate,rules).errors];
   if(errors.length)return {ok:false,error:errors.join(' ')};
   character.equipment.attachments=attachments;return {ok:true};
 }
-export function removeWeaponAttachment(character,rules,weaponId,attachmentId) {
-  const attachments=(character.equipment.attachments??[]).filter(a=>a.weaponId!==weaponId||a.attachmentId!==attachmentId);
+export function removeWeaponAttachment(character,rules,weaponId,attachmentId,weaponIndex=0) {
+  const attachments=expandedAttachments(character.equipment.attachments,character.equipment.items).filter(a=>a.weaponId!==weaponId||a.attachmentId!==attachmentId||a.weaponIndex!==weaponIndex);
   const candidate={...character,equipment:{...character.equipment,attachments}};
   const errors=evaluateLoadout(candidate,rules).errors;
   if(errors.length)return {ok:false,error:errors.join(' ')};

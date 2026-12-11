@@ -1,7 +1,9 @@
+import {pdfTheme,numberPdfPages} from './pdf-theme.js?v=pdftheme1';
 import { characterSheetData } from './pdf-character-data.js?v=creationfix1';
 import { characterSheetFields, fitTemplatePageToA4, TEMPLATE_SHA256 } from './pdf-character-layout.js?v=freedlc1';
-import { drawCheatsheet, drawCombatCheatsheet } from './pdf-cheatsheet.js?v=humanshield1';
-import { drawPawn, standardPawnPortrait, usesGalleryPawn } from './pdf-pawn.js?v=creationfix1';
+import { drawCheatsheet, drawCombatCheatsheet } from './pdf-cheatsheet.js?v=pdftheme1';
+import {drawReferencePages} from './pdf-reference-pages.js?v=pdftheme1';
+import { drawPawn, standardPawnPortrait, usesGalleryPawn } from './pdf-pawn.js?v=pdftheme1';
 
 export const TEMPLATE_URL = new URL('../data/Charakterblatt.pdf', import.meta.url);
 export const FONT_URL = new URL('../vendor/fonts/Ubuntu-R.ttf', import.meta.url);
@@ -49,6 +51,7 @@ export async function generateCharacterSheet(character, rules, options = {}) {
   pdf.registerFontkit(fontkit);
   // The full font keeps the resulting form editable with additional characters.
   const font=await pdf.embedFont(fontBytes,{subset:false});
+  const {bold}=pdfTheme(pdf,rgb);
   const supported=new Set(font.getCharacterSet());
   const text=value=>String(value??'').normalize('NFC').replace(/\r\n?/g,'\n').replace(/\t/g,'    ').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').replace(/./gu,char=>char==='\n'||supported.has(char.codePointAt(0))?char:`[U+${char.codePointAt(0).toString(16).toUpperCase()}]`);
   const form=pdf.getForm(), fullValues=[];
@@ -58,7 +61,7 @@ export async function generateCharacterSheet(character, rules, options = {}) {
     const f=form.createTextField(name);
     if(multiline)f.enableMultiline();
     f.setText(value);f.setAlignment(center?1:0);
-    f.addToPage(page,{x,y,width,height,font,borderColor:undefined,backgroundColor:name==='skills.hometown'?rgb(1,1,1):undefined,textColor:rgb(0.04,0.06,0.08),borderWidth:0});
+    f.addToPage(page,{x,y,width,height,font,borderColor:undefined,backgroundColor:name==='skills.hometown'?rgb(1,1,1):undefined,textColor:rgb(.08,.12,.16),borderWidth:0});
     f.setFontSize(size);f.disableScrolling();
     f.updateAppearances(font);
     return f;
@@ -95,10 +98,13 @@ export async function generateCharacterSheet(character, rules, options = {}) {
     page.drawImage(image,{x:box.x+(box.w-image.width*factor)/2,y:box.y+(box.h-image.height*factor)/2,width:image.width*factor,height:image.height*factor});
   }
   const pawnImage=usesGalleryPawn(character)?image:options.pawnPortraitBytes&&await pdf.embedJpg(options.pawnPortraitBytes);
-  drawPawn(pages[2],pawnImage,text(data.name),{...pdfLib,font,wrap:wrapPdfText});
-  drawCheatsheet(pdf,data,{font,rgb,wrap:wrapPdfText,text});
-  drawCombatCheatsheet(pdf,data,{font,rgb,text});
-  pdf.getPages().forEach((page,i)=>page.drawText(`${i+1} / ${pdf.getPageCount()} - RED//BUILDER`,{x:page.getWidth()-144,y:14,size:6,font,color:rgb(0.4,0.4,0.4)}));
+  // Keep the full-size cutout above the shared, printable footer area.
+  drawPawn(pages[2],pawnImage,text(data.name),{...pdfLib,font,bold,wrap:wrapPdfText,bottom:12*72/25.4});
+  const referenceCards=[];
+  drawCheatsheet(pdf,data,{font,rgb,wrap:wrapPdfText,text,referenceCards});
+  drawCombatCheatsheet(pdf,data,{font,rgb,text,referenceCards});
+  drawReferencePages(pdf,data,referenceCards,{font,rgb,text});
+  numberPdfPages(pdf,{font,rgb});
   pdf.setTitle(text(`${data.name} - Cyberpunk RED Charactersheet`));pdf.setAuthor('RED//BUILDER');pdf.setSubject('Charakterdaten aus dem lokalen Generator');
   form.updateFieldAppearances(font);
   // Keep the bounded printed preview, but retain the full editable field value.

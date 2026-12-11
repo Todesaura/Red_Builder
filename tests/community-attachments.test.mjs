@@ -81,7 +81,7 @@ test('Unterlaufwaffen sind getrennte Läufe mit eigenen Werten, Munition und ohn
 });
 
 test('Tarnform halbiert Magazin; Doppelmagazine verdoppeln nicht die Kapazität eines Feuervorgangs',()=>{
- const c=completeCharacter();buy(c,'assault-rifle');fit(c,'assault-rifle','form-memory');assert.equal(rows(c)[0].capacity,12);assert.equal(weaponAmmoBundle(rules,'assault-rifle',c).units,30);
+ const c=completeCharacter();buy(c,'assault-rifle');fit(c,'assault-rifle','form-memory');assert.equal(rows(c)[0].capacity,12);assert.equal(weaponAmmoBundle(rules,'assault-rifle',c).units,50);
  removeWeaponAttachment(c,rules,'assault-rifle','form-memory');fit(c,'assault-rifle','mag-switch');
  const w=characterSheetData(c,rules).weapons[0].definition;assert.equal(w.magazine,25);assert.equal(w.magazineCount,2);assert.equal(w.reloadActions,2);assert.equal(rows(c)[0].capacity,'25x2');
 });

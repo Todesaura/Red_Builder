@@ -8,8 +8,9 @@ export function meleeAttackRows(data,weaponRows=[]) {
   const damage=Math.max(dice,cyberarm?3:0)+'W6';
   const brawling=skill(data,'brawling'), attack=brawling+(data.attackBonus??0);
   const martial=data.skills.filter(entry=>entry.specialty==='martial-arts'&&entry.level>0);
+  const bestMartial=martial.reduce((best,entry)=>!best||entry.base>best.base?entry:best,null);
   const unarmed=[{id:'brawling',name:'Faust / Fuß'+(cyberarm?' (Cyberarm)':''),base:attack,damage,armor:'voll'},
-    ...martial.map(entry=>({id:entry.id,name:entry.specialtyName,base:entry.base+(data.attackBonus??0),damage:dice+'W6',armor:'halb'}))];
+    ...(bestMartial?[{id:bestMartial.id,name:`Kampfkunst (${bestMartial.specialtyName})`,base:bestMartial.base+(data.attackBonus??0),damage:dice+'W6',armor:'halb'}]:[])];
   return [...unarmed.flatMap(row=>[
     {...row,name:row.name+' / Normal',mode:'normal',rof:2,reach:2},
     {...row,id:row.id+'.aimed',name:row.name+' / Gezielt',mode:'aimed',base:row.base-8,rof:1,reach:2}
@@ -31,7 +32,7 @@ export function meleeReferenceColumns(data) {
       'Durchdringt der Schaden die Rüstung, verliert der tatsächliche Schutzwert 1 Punkt. Kopf- und Körperrüstung getrennt führen.'
     ]],
     ...(martial.length?[['KAMPFKUNST',[
-      'Besondere Stilmanöver haben eigene Voraussetzungen; Greifen verwendet Handgemenge.'
+      'Normale Angriffe verwenden die höchste gelernte Kampfkunstbasis (Tabelle); Ränge verschiedener Stile nicht addieren. Greifen verwendet Handgemenge. Deine Stilmanöver und Voraussetzungen stehen auf der zusätzlichen Referenzseite.'
     ]]]:[]),
     ['MENSCHLICHER SCHUTZSCHILD',[
       '**Ziel bereits im Griff: 1 zusätzliche Aktion**, kein neuer Wurf. Kein anderer Schild; dieselbe Hand hält Griff und Schild.',
@@ -52,7 +53,8 @@ export function meleeReferenceColumns(data) {
     ['WÜRGEN',[
       '**Ziel bereits im Griff. 1 Aktion, kein Angriffswurf.**',
       `**${body} direkte Trefferpunkte** Schaden (deine Körperkraft); Rüstung schützt nicht.`,
-      '**Drei aufeinanderfolgende Runden würgen:** Ziel bewusstlos, auch mit übrigen Trefferpunkten. Jede Runde kostet deine Aktion.'
+      'Würde ein Ziel mit mehr als 1 Trefferpunkt dadurch unter 0 fallen: stattdessen **1 Trefferpunkt und bewusstlos**.',
+      '**Drei aufeinanderfolgende Runden würgen:** Ziel ebenfalls bewusstlos, unabhängig von übrigen Trefferpunkten. Bewusstlosigkeit dauert **1 Minute**. Jede Runde kostet deine Aktion; kein Rüstungsabtrag.'
     ]],
     ['WERFEN / ZU BODEN SCHLEUDERN',[
       '**Ziel bereits im Griff. 1 Aktion, kein Angriffswurf.**',
@@ -69,7 +71,7 @@ export function meleeReferenceColumns(data) {
       '**Bein:** bei Durchdringung Gebrochenes Bein einschließlich 5 Zusatzschaden, sofern noch ein intaktes Bein vorhanden ist.'
     ]],
     ['LIEGEND / AUFSTEHEN',[
-      '**Liegend: -2 auf Aktionsproben.** Aufstehen kostet 1 Aktion.'
+      `**Liegend: keine Bewegungsaktion**, bis du aufgestanden bist. Aufstehen kostet **1 Aktion**. Liegend allein gibt keinen pauschalen -2-Abzug.${martial.length?' Kampfkunst kann Aufstehen mit Recovery kostenlos machen (Referenzseite).':''}`
     ]],
     ['ANGRIFFE KOMBINIEREN',[
       '**Feuerrate 2:** zwei passende Angriffsarten kombinierbar, etwa Faust und Messer; je eigene Fertigkeit.',

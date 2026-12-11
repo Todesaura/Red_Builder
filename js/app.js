@@ -1,4 +1,6 @@
 import {bindGroupSync} from './group-client.js?v=group1';
+import {openGroupCharacter} from './group-editor.js?v=dmfix1';
+import {applyEquipmentSolution} from './equipment-solutions.js?v=directfix1';
 import {applyPlayAction} from './play-tracking.js?v=creationfix1';
 import {canOpenPlay} from './ui-play.js?v=sessionend1';
 import {characterJson, characterJsonFilename, readCharacterFile} from './character-files.js?v=group1';
@@ -21,7 +23,7 @@ import { baseStats, bindBodyDrag } from './ui-body.js?v=shopping1';
 import { initialInstallationLocation } from './cyberware-ui-model.js?v=shopping1';
 import { buyEquipment, removeEquipment, useStreetDrug, buyWeaponWithAmmo, saveCustomEquipment, addWeaponAttachment, removeWeaponAttachment } from './economy.js?v=creationfix1';
 import { loadCharacter, saveCharacter, STORAGE_KEY } from './storage.js?v=group1';
-import { render } from './ui.js?v=humanshield1';
+import { render } from './ui.js?v=referencefix1';
 import { readPortrait, readGalleryPortrait, ensureDefaultPortrait } from './portraits.js?v=creationfix1';
 import { assignSkill, addSpecialty, skillPointsRemaining, markSkillsEdited, resetSkillPoints, restoreRequiredSkills } from './skills.js?v=shopping1';
 import { applySkillRecommendation, automaticallyRecommendSkills, isInitialSkillAllocation } from './skill-recommendations.js?v=shopping1';
@@ -37,6 +39,15 @@ async function start() {
   rules.cyberwareRules = cyberwareRules;
   rules.equipmentRules = equipmentRules;
   const loaded = loadCharacter(rules);
+  const requestedGroup=new URLSearchParams(location.search).get('group');let groupOpenError='';
+  if(requestedGroup){
+    if(loaded.blocked)groupOpenError='Das Speichern ist pausiert. Löse zuerst den Speicherkonflikt und öffne den Gruppencharakter danach erneut.';
+    else {
+      const result=await openGroupCharacter(loaded.character??createCharacter(rules),requestedGroup,rules);
+      if(result.ok){loaded.character=result.character;const url=new URL(location.href);url.searchParams.delete('group');history.replaceState(null,'',url.pathname+url.search+url.hash);}
+      else groupOpenError=result.error;
+    }
+  }
   const views = ['identity', 'attributes', 'skills', 'role-abilities', 'lifepath', 'cyberware', 'review', 'session', 'play'];
   const state = {
     character: loaded.character ?? createCharacter(rules),
@@ -117,6 +128,7 @@ async function start() {
     if(view!=='play'){state.playUndo=null;state.playCriticalSlot=null;}
     state.view = view;
     state.error = '';
+    if(view!=='review')state.equipmentSolutionMessage='';
     if (location.hash !== `#${view}`) history.replaceState(null, '', `#${view}`);
     refresh();
     document.getElementById('main').focus({ preventScroll: true });
@@ -349,6 +361,19 @@ async function start() {
       const result=useStreetDrug(state.character,rules,button.dataset.useDrug);
       state.error=result.ok?'':result.error;if(result.ok)persist();refresh();return;
     }
+    if(button.dataset.equipmentSolution){
+      if(state.view!=='review')return;
+      const result=applyEquipmentSolution(state.character,rules,button.dataset.equipmentIssue,button.dataset.equipmentSolution,state);
+      state.error=result.ok?'':result.error;
+      state.equipmentSolutionMessage=result.ok?result.message:'';
+      if(result.ok){state.character=result.character;persist();groupSync.schedule();}
+      refresh();
+      document.getElementById('announcement').textContent=result.ok?result.message:result.error;
+      const target=document.getElementById(result.ok?'equipment-solution-status':'equipment-warnings-title');
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:'nearest'});
+      return;
+    }
     if (state.character.campaign?.active && !button.dataset.view && !['generate-character-sheet','new-character','resume-storage','cancel-delete-character','confirm-delete-character','lifepath-next','unlock-session'].includes(button.dataset.action) && !button.dataset.openCharacter && !button.dataset.deleteCharacter && !button.dataset.lifepathEdit && !button.dataset.lifepathClear && !button.dataset.lifepathSection && !button.dataset.equipmentTab && !button.dataset.warningEquipment) return;
     if (button.dataset.action==='unlock-session') { state.character.campaign.sessionUnlocked=true;persist();return navigate('session'); }
     if(button.dataset.hometown){updateSkillName('hometown',button.dataset.hometown);persist();refresh();return;}
@@ -418,7 +443,7 @@ async function start() {
         await fillMissingPortrait();
         if(!state.character.portrait)throw new Error('Das Standardporträt konnte nicht geladen werden. Bitte erneut versuchen.');
         const snapshot=structuredClone(state.character), pawnGender=state.pdfPawnGender;
-        const { downloadCharacterSheet } = await import('./pdf-character.js?v=humanshield1');
+        const { downloadCharacterSheet } = await import('./pdf-character.js?v=pdftheme1');
         const filename=await downloadCharacterSheet(snapshot,rules,{},pawnGender);
         state.pdfExportMessage=`PDF erstellt: ${filename}. Der Download wurde gestartet.`;
       } catch (error) { state.error=`Charactersheet konnte nicht erstellt werden: ${error.message}`; }
@@ -490,9 +515,9 @@ async function start() {
       if (!result.ok) state.error = result.error;
     }
     else if(button.dataset.attachWeapon){
-      const result=addWeaponAttachment(state.character,rules,button.dataset.attachWeapon,button.dataset.attachment);if(!result.ok)state.error=result.error;
+      const result=addWeaponAttachment(state.character,rules,button.dataset.attachWeapon,button.dataset.attachment,Number(button.dataset.weaponIndex??0));if(!result.ok)state.error=result.error;
     }
-    else if(button.dataset.detachWeapon){const result=removeWeaponAttachment(state.character,rules,button.dataset.detachWeapon,button.dataset.attachment);if(!result.ok)state.error=result.error;}
+    else if(button.dataset.detachWeapon){const result=removeWeaponAttachment(state.character,rules,button.dataset.detachWeapon,button.dataset.attachment,Number(button.dataset.weaponIndex??0));if(!result.ok)state.error=result.error;}
     else if (button.dataset.buyAmmoBundle) {
       const result = buyWeaponWithAmmo(state.character, rules, button.dataset.buyAmmoBundle);
       if (!result.ok) state.error = result.error;
@@ -506,7 +531,7 @@ async function start() {
       const result = equipArmor(state.character, rules, button.dataset.wearArmor, button.dataset.equipArmor);
       if (!result.ok) state.error = result.error;
     }
-    else if (button.dataset.removeEquipment) removeEquipment(state.character,button.dataset.removeEquipment);
+    else if (button.dataset.removeEquipment) removeEquipment(state.character,button.dataset.removeEquipment,button.dataset.weaponIndex===undefined?null:Number(button.dataset.weaponIndex));
     else if (button.dataset.removeCyberware) {
       if(canUndoCyberwarePurchase(state.character)&&cyberwareRemovalItems(state.character,rules,button.dataset.removeCyberware).length===1){const result=removeCyberware(state.character,rules,button.dataset.removeCyberware,baseStats(evaluateCharacter(state.character,rules)),0);state.error=result.ok?'':result.error;if(result.ok)persist();refresh();announceBudget();return;}
       state.removingCyberware = button.dataset.removeCyberware; state.removalFee = '';
@@ -572,6 +597,7 @@ async function start() {
     refresh();
   });
   navigate(views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'identity');
+  if(groupOpenError){state.error=groupOpenError;refresh();}
   void fillMissingPortrait();
 }
 

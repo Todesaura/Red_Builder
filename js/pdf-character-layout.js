@@ -120,7 +120,7 @@ export function characterSheetFields(data) {
   for(const [zone,[x,y,w,rows]] of Object.entries(zones)) {
     // Borgware stays in its own table even if anatomically located in an eye.
     const entries=data.cyberware.filter(entry=>zone==='borg'?entry.definition.category==='borg':entry.location===zone&&entry.definition.category!=='borg');
-    const foundation=entries.find(entry=>entry.definition.foundation);
+    const foundation=data.cyberware.find(entry=>entry.location===zone&&entry.definition.foundation);
     if(foundation&&['audio','eye-left','eye-right','arm-left','arm-right','leg-left','leg-right','neural'].includes(zone))add(`cyberware.${zone}.foundation`,2,x+w*0.4,y-24,30,19,'X',9);
     const options=entries.filter(entry=>!entry.definition.foundation || zone==='borg');
     options.slice(0,rows).forEach((entry,i)=>{

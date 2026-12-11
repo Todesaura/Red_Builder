@@ -1,4 +1,5 @@
 import { PORTRAITS } from './portrait-catalog.js?v=creationfix1';
+import {pdfColors} from './pdf-theme.js?v=pdftheme1';
 
 const mm = value => value * 72 / 25.4;
 const bodyHeightMM = 40;
@@ -19,10 +20,10 @@ export function standardPawnPortrait(role, gender) {
 }
 
 export function drawPawn(page, image, name, {
-  font, rgb, degrees, wrap, pushGraphicsState, popGraphicsState, rectangle, clip, endPath,
+  font, bold=font, rgb, degrees, wrap, pushGraphicsState, popGraphicsState, rectangle, clip, endPath,
   left: positionLeft, bottom: positionBottom, heading = true
 }) {
-  const ink = rgb(0.11, 0.12, 0.15), guide = rgb(0.38, 0.40, 0.43);
+  const {ink,red,muted:guide}=pdfColors(rgb);
   const left = positionLeft ?? page.getWidth() - mm(5) - bodyWidth, right = left + bodyWidth;
   const center = right - bodyWidth / 2;
   const tabLeft = center - tabWidth / 2, tabRight = center + tabWidth / 2;
@@ -30,11 +31,11 @@ export function drawPawn(page, image, name, {
   const line = ([x1,y1], [x2,y2], color=ink, dashArray) => page.drawLine({
     start:{x:x1,y:y1}, end:{x:x2,y:y2}, thickness:0.6, color, dashArray
   });
-  const label = (value, y, size) => page.drawText(value, {
-    x:center-font.widthOfTextAtSize(value,size)/2, y, size, font, color:ink
+  const label = (value, y, size,face=font,color=ink) => page.drawText(value, {
+    x:center-face.widthOfTextAtSize(value,size)/2, y, size, font:face, color
   });
 
-  if (heading) label('PAPIERFIGUR', top + tabHeight + mm(5), 11);
+  if (heading) label('PAPIERFIGUR', top + tabHeight + mm(5), 11,bold,red);
 
   const nameSize = 8, nameMaxWidth = bodyWidth - mm(2);
   const wrapped = wrap(name.replace(/\s+/g, ' '), font, nameSize, nameMaxWidth);

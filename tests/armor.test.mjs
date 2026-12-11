@@ -78,3 +78,18 @@ test('Einhändige Nahkampfvarianten kosten 50 Prozent mehr und nutzen das gemein
  assert.equal(variants.length,3);
  for(const variant of variants){const c=fresh(),original=rules.equipmentRules.items.find(item=>item.id===variant.variantOf);assert.equal(original.hands,2);assert.equal(variant.hands,1);assert.equal(variant.cost,original.cost*1.5);assert.equal(variant.damage,original.damage);buy(c,variant.id);assert.equal(evaluateFunds(c,rules).remaining,2550-variant.cost);assert.deepEqual(validateCharacter(c,rules),c);}
 });
+
+test('Auffälligkeit bleibt eine getrennte Hausregel; Kopfschutz ist auffälliger, Kevlar bleibt an Kopf und Körper 2/5',()=>{
+ const armor=rules.equipmentRules.items.filter(i=>i.category==='armor');
+ for(const body of armor.filter(i=>i.slot==='body')){
+  const head=armor.find(i=>i.armorType===body.armorType&&i.slot==='head');
+  assert.ok(Number.isInteger(body.conspicuousness)&&body.conspicuousness>=1&&body.conspicuousness<=5);
+  assert.ok(Number.isInteger(head.conspicuousness)&&(body.armorType==='kevlar'?head.conspicuousness===2&&body.conspicuousness===2:head.conspicuousness>body.conspicuousness)&&head.conspicuousness<=5);
+ }
+ const c=fresh();buy(c,'armor-kevlar-body');wear(c,'body','armor-kevlar-body');
+ const evaluated=evaluateCharacter(c,rules),html=renderEquipment(c,rules,evaluated,'armor');
+ assert.match(html,/Auffälligkeit: Hausregel/);assert.match(html,/Auffälligkeit 1\/5 · Unauffällig/);
+ assert.match(html,/Auffälligkeit 2\/5 · Dezent/);assert.match(html,/Unterziehweste/);
+ assert.equal(evaluated.armor.bodySP,7);assert.equal(evaluated.armor.penalty,0);
+ assert.deepEqual(validateCharacter(c,rules),c);
+});

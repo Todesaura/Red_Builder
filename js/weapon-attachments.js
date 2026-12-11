@@ -1,6 +1,6 @@
 import {COMMUNITY_ATTACHMENTS} from './weapon-attachments-community.js?v=shopping1';
 export {COMMUNITY_SOURCE} from './weapon-attachments-community.js?v=shopping1';
-// Configuration is shared by all copies of a catalog weapon; each copy is charged.
+// Each physical copy owns its attachments. Legacy type-wide configurations are expanded on import.
 export const ATTACHMENTS = Object.freeze([
   {id:'smartgun',name:'Smartgun-Anbindung',cost:500,slots:2,group:'link',description:'+1 auf Angriffe mit dieser Waffe, nur mit Neuralimplantat und Schnittstellenbuchsen oder subdermalem Griff. Montage: 1 Stunde.'},
   {id:'scope',name:'Zielfernrohr',cost:100,slots:1,group:'optic',description:'+1 auf Einzelschüsse und gezielte Schüsse ab 51 m; nicht mit Teleoptik stapelbar. Situativ, nicht pauschal eingerechnet.'},
@@ -11,7 +11,14 @@ export const ATTACHMENTS = Object.freeze([
   ...COMMUNITY_ATTACHMENTS
 ]);
 const magazines={ 'medium-pistol':[18,36],'heavy-pistol':[16,24],'very-heavy-pistol':[16,24],smg:[50,60],'heavy-smg':[55,65],shotgun:[8,16],'assault-rifle':[35,45],'sniper-rifle':[8,12],'grenade-launcher':[4,6],'rocket-launcher':[2,3] };
-export const attachmentList=(character,weaponId)=>(character.equipment.attachments??[]).filter(a=>a.weaponId===weaponId).map(a=>ATTACHMENTS.find(d=>d.id===a.attachmentId)).filter(Boolean);
+// Missing weaponIndex identifies old saves whose configuration applied to every owned copy.
+export function expandedAttachments(attachments,items) {
+  return (attachments ?? []).flatMap(entry => entry?.weaponIndex === undefined
+    ? Array.from({length:items.find(item => item.catalogId === entry?.weaponId)?.quantity ?? 1}, (_,weaponIndex) => ({...entry,weaponIndex}))
+    : [{...entry}]);
+}
+export const attachmentList=(character,weaponId,weaponIndex=0)=>expandedAttachments(character.equipment.attachments,character.equipment.items)
+  .filter(a=>a.weaponId===weaponId && a.weaponIndex===weaponIndex).map(a=>ATTACHMENTS.find(d=>d.id===a.attachmentId)).filter(Boolean);
 export function canAttach(weapon,attachment) {
   if(!weapon||weapon.kind!=='weapon'||weapon.skill==='melee-weapon')return false;
   if(attachment.community){
@@ -38,27 +45,31 @@ export function attachmentConflict(owned,attachment) {
 }
 export function validateAttachments(input,items,rules) {
   if(input===undefined)return [];
-  if(!Array.isArray(input)||input.length>100)throw new Error('Ungültige Waffenaufsätze.');
+  if(!Array.isArray(input)||input.length>9900)throw new Error('Ungültige Waffenaufsätze.');
   const result=[],seen=new Set();
-  for(const entry of input){
+  for(const entry of expandedAttachments(input,items)){
     const w=rules.equipmentRules.items.find(i=>i.id===entry?.weaponId),a=ATTACHMENTS.find(a=>a.id===entry?.attachmentId);
-    if(!a||!items.some(i=>i.catalogId===w?.id)||!canAttach(w,a)||seen.has(w.id+':'+a.id))throw new Error('Ungültige Zuordnung eines Waffenaufsatzes.');
-    const previous=result.filter(e=>e.weaponId===w.id).map(e=>ATTACHMENTS.find(a=>a.id===e.attachmentId));
+    if(!a||!items.some(i=>i.catalogId===w?.id)||!canAttach(w,a)||!Number.isInteger(entry.weaponIndex)||entry.weaponIndex<0||entry.weaponIndex>=(items.find(i=>i.catalogId===w.id)?.quantity??0)||seen.has(w.id+':'+entry.weaponIndex+':'+a.id))throw new Error('Ungültige Zuordnung eines Waffenaufsatzes.');
+    const previous=result.filter(e=>e.weaponId===w.id&&e.weaponIndex===entry.weaponIndex).map(e=>ATTACHMENTS.find(a=>a.id===e.attachmentId));
     if(attachmentConflict(previous,a))throw new Error('Die Waffenaufsätze überschreiten Montageplätze oder belegen dieselbe Position: '+attachmentConflict(previous,a));
-    seen.add(w.id+':'+a.id);result.push({weaponId:w.id,attachmentId:a.id});
+    seen.add(w.id+':'+entry.weaponIndex+':'+a.id);result.push({weaponId:w.id,attachmentId:a.id,weaponIndex:entry.weaponIndex});
   }
   return result;
 }
-export function weaponConfiguration(character,weapon) {
-  const attachments=attachmentList(character,weapon.id),has=id=>attachments.some(a=>a.id===id);
-  const cyber=new Set((character.cyberware?.items??[]).map(i=>i.catalogId));
+export function weaponConfiguration(character,weapon,weaponIndex=0,functionalCyberware=null) {
+  const attachments=attachmentList(character,weapon.id,weaponIndex),has=id=>attachments.some(a=>a.id===id);
+  const cyber=new Set((functionalCyberware??character.cyberware?.items??[]).map(i=>i.catalogId));
   const connected=cyber.has('neural-link')&&(cyber.has('interface-plugs')||cyber.has('subdermal-grip'));
   const index=has('drum-mag')?1:has('extended-mag')?0:null;
   const smartBonus=has('smartgun')&&connected?1:0,excellent=['excellent','exzellent'].includes(weapon.quality);
   const passiveBonus=has('smart-grip')&&!excellent||has('pistol-stock')?1:0;
   const capacity=index===null?weapon.magazine:magazines[weapon.id]?.[index]??weapon.magazine;
   const nonconcealable=has('pistol-stock')||attachments.some(a=>a.group==='underbarrel');
-  return {...weapon,attachments,smartBonus,passiveBonus,combatBonus:Math.max(smartBonus,passiveBonus)-(has('short-barrel')?1:0),
+  const quantity=character.equipment.items.find(i=>i.catalogId===weapon.id)?.quantity??0;
+  return {...weapon,id:weaponIndex?`${weapon.id}~${weaponIndex+1}`:weapon.id,baseWeaponId:weapon.id,catalogId:weapon.id,weaponIndex,
+    name:quantity>1?`${weapon.name} · Exemplar ${weaponIndex+1}`:weapon.name,
+    shortName:quantity>1?`${weapon.shortName??weapon.name} · ${weaponIndex+1}`:weapon.shortName,
+    modelName:quantity>1?`${weapon.modelName??weapon.name} · ${weaponIndex+1}`:weapon.modelName,attachments,smartBonus,passiveBonus,combatBonus:Math.max(smartBonus,passiveBonus)-(has('short-barrel')?1:0),
     hudReady:connected&&(cyber.has('chyron')||character.equipment.items.some(i=>i.catalogId==='virtuality-goggles')),
     scopeBonus:has('scope')?1:0,fireProfile:has('autofire-switch')?'smg':undefined,autofirePenalty:has('autofire-switch')?1:0,
     concealable:nonconcealable?false:has('short-barrel')?true:weapon.concealable,
@@ -75,11 +86,12 @@ export function secondaryWeapons(character,rules) {
     'underbarrel-smg':['smg','Unterlauf-MP',10,'smg'],
     'secondary-barrel':['very-heavy-pistol','Einzellauf',1,'single']
   };
-  return (character.equipment.attachments??[]).filter(e=>types[e.attachmentId]).map(e=>{
+  return expandedAttachments(character.equipment.attachments,character.equipment.items).filter(e=>types[e.attachmentId]).map(e=>{
     const [id,label,magazine,fireProfile]=types[e.attachmentId],base=rules.equipmentRules.items.find(i=>i.id===id),parent=rules.equipmentRules.items.find(i=>i.id===e.weaponId);
-    return {quantity:character.equipment.items.find(i=>i.catalogId===e.weaponId)?.quantity??0,
-      item:{...base,id:e.weaponId+'@'+e.attachmentId,baseWeaponId:id,name:label+' an '+(parent.shortName??parent.name),shortName:label,modelName:label,
-        parentWeaponId:e.weaponId,fireProfile,magazine,attachments:[],smartBonus:0,combatBonus:0,scopeBonus:0,concealable:false,hands:parent.hands,
+    const parentId=e.weaponIndex?`${e.weaponId}~${e.weaponIndex+1}`:e.weaponId;
+    return {quantity:1,
+      item:{...base,id:parentId+'@'+e.attachmentId,baseWeaponId:id,name:label+' an '+(parent.shortName??parent.name),shortName:label,modelName:label,
+        parentWeaponId:parentId,fireProfile,magazine,attachments:[],smartBonus:0,combatBonus:0,scopeBonus:0,concealable:false,hands:parent.hands,
         cost:0,description:'Zusatzlauf: eigene Munition, eigener Angriff, separat nachladen; keine zusätzliche Aktion.'}};
   });
 }

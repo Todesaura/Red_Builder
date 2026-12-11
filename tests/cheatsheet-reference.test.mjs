@@ -32,6 +32,8 @@ test('Alle Rollen enthalten eigene Proben und Sonderregeln, ohne Tutorial-Grundl
   for(const role of rules.roles){
     const c=completeCharacter(role.id),before=structuredClone(c),text=content(c);
     assert.match(text,expected[role.id],role.id);
+    assert.match(text,/Waffe vom Boden aufheben: 1 Aktion\./);
+    assert.match(text,/Waffe am Körper ziehen oder gehaltene Waffe fallen lassen: frei\./);
     assert.doesNotMatch(text,/W10 bedeutet|Stelle sie dir als Gebäude|Beispiel für 3 Netz-Aktionen|noch nicht verwaltet|spätere Phase/);
     assert.deepEqual(c,before);
   }

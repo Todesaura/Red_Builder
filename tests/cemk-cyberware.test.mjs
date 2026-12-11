@@ -73,10 +73,10 @@ test('Deutsche und englische Suchnamen finden die passenden Cyberwaffen',()=>{
     assert.deepEqual(catalogEntries(c,rules,{cyberSearch:query,cyberCategory:'limbs',cyberSort:'name',onlyInstallable:false},v).map(i=>i.id),[id]);
   }
 });
-test('Alle Rollen exportieren mit jeder CEMK-Waffe genau ein A4-Cheatsheet ohne Datenänderung',async()=>{
+test('Alle Rollen exportieren CEMK-Waffen auf A4 mit optionaler Referenzseite ohne Datenänderung',async()=>{
   for(const role of rules.roles)for(const id of ['mantis-blade','gorilla-arm','monowire']){
     const c=completeCharacter(role.id);add(c,id);const before=structuredClone(c),result=await generateCharacterSheet(c,rules,{templateBytes,fontBytes}),pdf=await PDFDocument.load(result.bytes);
-    assert.equal(pdf.getPageCount(),5,role.id+' / '+id);const p=pdf.getPages()[3],dimensions=[p.getWidth(),p.getHeight()].sort((a,b)=>a-b);assert.ok(Math.abs(dimensions[0]-595.28)<1);assert.ok(Math.abs(dimensions[1]-841.89)<1);assert.deepEqual(c,before);
+    assert.ok([5,6].includes(pdf.getPageCount()),role.id+' / '+id);for(const page of pdf.getPages().slice(3))assert.deepEqual([page.getWidth(),page.getHeight()].sort((a,b)=>a-b),[595.28,841.89]);const p=pdf.getPages()[3],dimensions=[p.getWidth(),p.getHeight()].sort((a,b)=>a-b);assert.ok(Math.abs(dimensions[0]-595.28)<1);assert.ok(Math.abs(dimensions[1]-841.89)<1);assert.deepEqual(c,before);
     assert.match(pdf.getForm().getTextField('weapons.0.name').getText(),/Mantisklinge|Gorilla-Arm|Monodraht/);
   }
 });

@@ -58,6 +58,6 @@ export function weaponOptions(item, evaluated) {
 }
 export function ownedWeaponOptions(character,rules,evaluated) {
   const primary=character.equipment.items.map(entry=>({item:rules.equipmentRules.items.find(item=>item.id===entry.catalogId),quantity:entry.quantity}))
-    .filter(entry=>['weapon','grenade'].includes(entry.item?.kind)).map(entry=>({...entry,item:weaponConfiguration(character,entry.item)}));
+    .filter(entry=>['weapon','grenade'].includes(entry.item?.kind)).flatMap(entry=>entry.item.kind==='weapon'?Array.from({length:entry.quantity},(_,index)=>({quantity:1,item:weaponConfiguration(character,entry.item,index,evaluated.cyberware.functionalEntries)})):[entry]);
   return [...installedCyberWeapons(character,rules,evaluated),...primary,...secondaryWeapons(character,rules)].map(entry=>({...entry,options:weaponOptions(entry.item,evaluated)}));
 }

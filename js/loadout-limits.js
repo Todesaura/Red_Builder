@@ -1,4 +1,4 @@
-import {weaponConfiguration} from './weapon-attachments.js?v=shopping1';
+import {weaponConfiguration,expandedAttachments} from './weapon-attachments.js?v=shopping1';
 
 export const LOADOUT_LIMITS=Object.freeze({grenades:3,oneHanded:3,twoHanded:1});
 export const isGrenade=item=>item?.kind==='grenade'||item?.id==='ammo-grenade';
@@ -9,7 +9,7 @@ export function evaluateLoadout(character,rules) {
   for(const entry of character.equipment.items){
     const item=rules.equipmentRules.items.find(i=>i.id===entry.catalogId);
     if(isGrenade(item))counts.grenades+=entry.quantity*(item.units??1);
-    else if(item?.kind==='weapon')counts[weaponConfiguration(character,item).hands===1?'oneHanded':'twoHanded']+=entry.quantity;
+    else if(item?.kind==='weapon')for(let index=0;index<entry.quantity;index++)counts[weaponConfiguration(character,item,index).hands===1?'oneHanded':'twoHanded']++;
   }
   const limits={...LOADOUT_LIMITS,oneHanded:counts.twoHanded?2:3};
   const labels={grenades:'Granaten',oneHanded:'Einhandwaffen',twoHanded:'Zweihandwaffen'};
@@ -20,11 +20,11 @@ export function evaluateLoadout(character,rules) {
 export function purchaseLoadoutError(character,rules,catalogId) {
   const items=character.equipment.items.map(i=>({...i})),existing=items.find(i=>i.catalogId===catalogId);
   if(existing)existing.quantity++;else items.push({catalogId,quantity:1});
-  return evaluateLoadout({...character,equipment:{...character.equipment,items}},rules).errors.join(' ');
+  return evaluateLoadout({...character,equipment:{...character.equipment,items,attachments:expandedAttachments(character.equipment.attachments,character.equipment.items)}},rules).errors.join(' ');
 }
 
-export function attachmentLoadoutError(character,rules,weaponId,attachmentId,remove=false) {
-  const current=character.equipment.attachments??[];
-  const attachments=remove?current.filter(a=>a.weaponId!==weaponId||a.attachmentId!==attachmentId):[...current,{weaponId,attachmentId}];
+export function attachmentLoadoutError(character,rules,weaponId,attachmentId,remove=false,weaponIndex=0) {
+  const current=expandedAttachments(character.equipment.attachments,character.equipment.items);
+  const attachments=remove?current.filter(a=>a.weaponId!==weaponId||a.attachmentId!==attachmentId||a.weaponIndex!==weaponIndex):[...current,{weaponId,attachmentId,weaponIndex}];
   return evaluateLoadout({...character,equipment:{...character.equipment,attachments}},rules).errors.join(' ');
 }

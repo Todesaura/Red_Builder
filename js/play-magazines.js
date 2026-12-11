@@ -11,7 +11,7 @@ export function magazineState(character,rules) {
   for(const {item,quantity,options} of ownedWeaponOptions(character,rules,evaluateCharacter(character,rules))) {
     if(!Number.isInteger(item.magazine)||item.magazine<=0||!item.ammoIds?.length)continue;
     for(let index=0;index<quantity;index++) {
-      const key=`${item.id}#${index+1}`,saved=character.campaign.magazines?.[key];
+      const key=`${item.catalogId??item.id}#${(item.weaponIndex??index)+1}`,saved=character.campaign.magazines?.[key];
       const ammoId=saved&&item.ammoIds.includes(saved.ammoId)?saved.ammoId:null;
       const rounds=ammoId?Math.min(saved.rounds,item.magazine,available.get(ammoId)??0):0;
       if(ammoId)available.set(ammoId,(available.get(ammoId)??0)-rounds);

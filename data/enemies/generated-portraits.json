@@ -1,0 +1,601 @@
+{
+  "generator": "Built-in image_gen",
+  "images": [
+    {
+      "id": "scavenger",
+      "file": "scavenger-portrait.jpg",
+      "prompt": "Create a single finished vertical 2:3 cyberpunk tabletop RPG paper-pawn portrait illustration. One adult scavenger, an exhausted thin middle-aged man wearing patched street clothing and a battered coat, carrying a cheap compact pistol held safely downward. Standing alone in a rain-soaked industrial alley, dilapidated Night City style futuristic urban setting. Full body from head to boots centered and large in frame, recognizable face and clear silhouette, no cropping feet or head. Gritty painted realistic character concept art, detailed worn materials, restrained neon reflections, strong readable contrast suitable for printing at 22mm wide and 40mm tall. No typography, no letters, no logo, no border, no watermark. One character, one portrait, no grid or contact sheet."
+    },
+    {
+      "id": "boostganger",
+      "file": "boostganger-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult street boostganger with a vivid crimson mohawk, chrome temple implants, battered leather gang vest and a heavy pistol held across chest. A bold defiant face."
+    },
+    {
+      "id": "street-ganger",
+      "file": "street-ganger-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult woman street gang fighter with shaved sides, orange patched bomber jacket, cheap tattoos and a compact submachine gun, recognizable determined face."
+    },
+    {
+      "id": "gang-veteran",
+      "file": "gang-veteran-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: A grizzled adult gang veteran with grey stubble, a scar, dark patched gang combat armor and an assault rifle, experienced watchful face."
+    },
+    {
+      "id": "sniper",
+      "file": "sniper-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult female rooftop sniper with silver hair, weathered scarf, dark urban camouflage coat and a long precision rifle, alert focused face."
+    },
+    {
+      "id": "knife-mugger",
+      "file": "knife-mugger-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: A lean adult knife mugger in layered worn street clothes and a red hood worn down, a short ordinary combat knife in one hand, predatory tense face; clearly a street criminal rather than a soldier."
+    },
+    {
+      "id": "scrapyard-bruiser",
+      "file": "scrapyard-bruiser-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: A broad adult scrapyard bruiser with thick work gloves, grease-stained reinforced work overalls and a long heavy crowbar carried in both hands, rusted scrap-yard environment, rough human face."
+    },
+    {
+      "id": "security-guard",
+      "file": "security-guard-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult private security guard wearing modest grey corporate security clothing, a protective vest, radio earpiece and duty pistol, professional ordinary face, industrial security checkpoint."
+    },
+    {
+      "id": "gang-breacher",
+      "file": "gang-breacher-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An athletic adult gang breacher with a battered yellow tactical vest, improvised protective goggles and a pump-action shotgun, aggressive ready stance, grimy apartment entrance."
+    },
+    {
+      "id": "gang-enforcer",
+      "file": "gang-enforcer-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: A formidable adult gang enforcer in visibly heavy overlapping armored jacket panels, holding one heavy steel sword, intimidating stern face, brutal utilitarian gang armor, no fantasy costume."
+    },
+    {
+      "id": "corporate-trooper",
+      "file": "corporate-trooper-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult professional corporate infantry soldier with face visible under a modern ballistic helmet, restrained grey and white combat armor and assault rifle, clean disciplined equipment, futuristic city security zone."
+    },
+    {
+      "id": "elite-sniper",
+      "file": "elite-sniper-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult elite sniper with dark urban camouflage hood, visible serious face with one subtle ocular implant, compact observation gear and long high precision rifle, elevated futuristic rooftop."
+    },
+    {
+      "id": "assault-specialist",
+      "file": "assault-specialist-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult female elite assault specialist in agile dark tactical armor with red accents, visible confident face, carrying a heavy submachine gun, compact urban assault equipment."
+    },
+    {
+      "id": "mercenary-commander",
+      "file": "mercenary-commander-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An older adult mercenary commander with silver hair, angular scarred face, expensive black tactical armor with restrained brass accents, command headset and assault rifle, authoritative measured posture."
+    },
+    {
+      "id": "cyberpsycho-berserker",
+      "file": "cyberpsycho-berserker-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: A terrifying adult cyberpsycho berserker with extensive industrial chrome cyberarms and two extended mantis-like forearm blades, pale visible human face with intense red ocular implants, worn dark street trousers, heavy cybernetic physique. No blood, no victims, no gore."
+    },
+    {
+      "id": "cyberpsycho-gunner",
+      "file": "cyberpsycho-gunner-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An imposing adult cyberpsycho gunner, broad armored silhouette with visibly mechanical limbs, heavily reinforced armored jacket, exposed chrome jaw, heavy submachine gun, intense unstable expression and red targeting optics. No blood, no victims, no gore."
+    },
+    {
+      "id": "cyberpsycho-stalker",
+      "file": "cyberpsycho-stalker-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An agile adult female cyberpsycho stalker with sleek artificial limbs, close-fitting dark urban armor, white cropped hair, eerie visible human face and luminous cybernetic eyes, a single thin glowing monowire emerging from wrist and looping safely beside her body. No blood, no victims, no gore."
+    },
+    {
+      "id": "police-officer",
+      "file": "police-officer-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An adult uniformed futuristic city police patrol officer in dark blue practical uniform, ballistic vest and helmet with visor raised so face is visible, duty pistol held downward, generic police emblem without readable letters. Clearly an ordinary street police officer, not military."
+    },
+    {
+      "id": "maxtac-operator",
+      "file": "maxtac-operator-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character portrait illustration. Gritty realistic painted cinematic concept art with detailed believable anatomy and materials, consistent premium RPG art style. Exactly one adult character standing alone, framed head to boots with entire body visible and centered, large readable silhouette, recognizable gear held close to body, strong contrast for printing at 22 mm wide and 40 mm high. Subdued futuristic urban industrial backdrop, restrained teal and amber neon rim light. No writing, no letters, no logo, no border, no grid, no collage, no watermark. Subject: An elite MaxTac cyberpsycho-response operator, intimidating advanced black and cobalt tactical armor, distinctive heavy protective helmet with blue glowing opaque optical visor, clearly cybernetic reinforced silhouette, assault rifle, disciplined tactical stance. No readable writing or brand logos."
+    },
+    {
+      "id": "scavenger",
+      "file": "scavenger-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. Exactly one adult woman scavenger with dark short curls, patched mustard raincoat, utility pouch, battered boots and a cheap compact pistol safely lowered; desperate civilian scavenger, no military uniform. Entire body head to boots centered, face clearly visible, character large in frame with narrow margins. Gritty realistic painted RPG concept art, believable anatomy, subdued futuristic industrial alley background, restrained teal and amber lighting, high contrast readable printed at 22mm wide and 40mm tall. No text, logo, border, collage, watermark or extra people. A new distinct character variant."
+    },
+    {
+      "id": "knife-mugger",
+      "file": "knife-mugger-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult woman street knife mugger with a shaved head, purple neck scarf, worn grey leather jacket, dark cargo trousers and a short combat knife in one hand; tense wiry posture, ordinary street criminal, not military. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "scrapyard-bruiser",
+      "file": "scrapyard-bruiser-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. A stocky adult woman scrapyard bruiser with shaved sides and braided hair, grease-stained reinforced mechanic overalls, thick work gloves, sturdy boots and a long heavy crowbar held in both hands; powerful working-class silhouette. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "security-guard",
+      "file": "security-guard-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. A middle-aged adult Black woman security guard in a navy practical corporate security uniform and discrete protective vest, utility belt, earpiece and heavy service pistol held safely downward; alert calm face, no police logos. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "gang-breacher",
+      "file": "gang-breacher-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult male gang shotgun breacher with a buzz cut, dark red gang jacket over a plain protective vest, heavy boots and a pump-action shotgun held across his body, pistol holster on hip; tough urban gang fighter. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "gang-enforcer",
+      "file": "gang-enforcer-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. A muscular adult woman gang enforcer with platinum cropped hair, a long sword in one hand and a pistol holster, heavy layered dark gang armor with red trim, no military insignia; forceful intimidating stance. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "corporate-trooper",
+      "file": "corporate-trooper-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult East Asian woman corporate trooper with short black hair, disciplined posture, lightweight charcoal tactical armor and a modern assault rifle held safely across the chest; visible face, sidearm holster and radio. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "elite-sniper",
+      "file": "elite-sniper-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An older adult Black man elite sniper with short grey beard, lightweight urban camouflage suit, tan scarf, precision sniper rifle and visible sidearm holster; focused patient expression, no helmet covering the face. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "assault-specialist",
+      "file": "assault-specialist-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult man assault specialist with light olive skin, cropped dark curls, compact heavy submachine gun across the chest and sheathed combat knife, agile close-quarters tactical gear and lightweight dark armor; calm professional. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "mercenary-commander",
+      "file": "mercenary-commander-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult woman mercenary commander with dark skin, braided greying hair and facial scar, lightweight tactical armor beneath a slate coat, assault rifle, large sidearm holster and headset; commanding experienced face. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "cyberpsycho-berserker",
+      "file": "cyberpsycho-berserker-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult female cyberpsycho berserker with a muscular heavily cybernetic body, short copper hair, intense visible face, two clearly mechanical forearms with extended curved mantis blades, lightweight torn tactical armor; imposing upright full-body stance, no gore. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "cyberpsycho-gunner",
+      "file": "cyberpsycho-gunner-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. A huge adult male cyberpsycho heavy gunner with a bald scalp, broad metal-reinforced shoulders and visible mechanical limbs, heavy battered dark armor, a large compact heavy submachine gun across the chest and a heavy metal pipe strapped to his side; brutal industrial silhouette, no gore. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "cyberpsycho-stalker",
+      "file": "cyberpsycho-stalker-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult woman cyberpsycho stalker with silver braided hair, lean augmented limbs and visible human face, a single fine glowing monofilament wire arcing close to one cybernetic wrist, close-fitting lightweight black protective clothing; quiet predatory stance, no gun and no gore. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "police-officer",
+      "file": "police-officer-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult male patrol police officer with South Asian features and a neat moustache, practical navy uniform and a light protective vest, service pistol safely lowered, holstered baton, cuffs and radio; face uncovered, approachable but alert, no text or real-world police insignia. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "maxtac-operator",
+      "file": "maxtac-operator-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn character illustration. An adult woman elite cyberpsycho-response operator with close-cropped dark hair and facial cybernetics, visible face, advanced lightweight black and deep-blue tactical armor, modern assault rifle and large sidearm holster, reinforced cybernetic limbs; disciplined imposing specialist, no lettering or insignia. Entire body head to boots centered, face visible, narrow margins and readable silhouette. Gritty realistic painted premium RPG concept art, believable anatomy, subdued futuristic industrial urban background, restrained teal and amber lighting, strong printing contrast. One distinct character, no text, logo, border, watermark, collage or extra people."
+    },
+    {
+      "id": "scavenger",
+      "file": "scavenger-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a desperate civilian scavenger, patched raincoat, utility pouch, cheap compact pistol lowered, worn boots. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "knife-mugger",
+      "file": "knife-mugger-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a lean street mugger in battered street clothes carrying one large combat knife. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "knife-mugger",
+      "file": "knife-mugger-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a lean street mugger in battered street clothes carrying one large combat knife. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "scrapyard-bruiser",
+      "file": "scrapyard-bruiser-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a broad scrapyard bruiser in reinforced dirty work overalls holding a long heavy crowbar with both hands. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "scavenger",
+      "file": "scavenger-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a desperate civilian scavenger, patched raincoat, utility pouch, cheap compact pistol lowered, worn boots. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "scrapyard-bruiser",
+      "file": "scrapyard-bruiser-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a broad scrapyard bruiser in reinforced dirty work overalls holding a long heavy crowbar with both hands. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "security-guard",
+      "file": "security-guard-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a private security guard in a navy practical uniform and discrete protective vest, service pistol lowered, radio and baton on belt. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "scavenger",
+      "file": "scavenger-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a desperate civilian scavenger, patched raincoat, utility pouch, cheap compact pistol lowered, worn boots. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "scrapyard-bruiser",
+      "file": "scrapyard-bruiser-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a broad scrapyard bruiser in reinforced dirty work overalls holding a long heavy crowbar with both hands. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "security-guard",
+      "file": "security-guard-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a private security guard in a navy practical uniform and discrete protective vest, service pistol lowered, radio and baton on belt. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "knife-mugger",
+      "file": "knife-mugger-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a lean street mugger in battered street clothes carrying one large combat knife. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "security-guard",
+      "file": "security-guard-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a private security guard in a navy practical uniform and discrete protective vest, service pistol lowered, radio and baton on belt. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "gang-enforcer",
+      "file": "gang-enforcer-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a gang enforcer in heavy layered dark gang armor, a sword in one hand, sidearm holster. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "gang-breacher",
+      "file": "gang-breacher-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a gang shotgun breacher in worn colored gang jacket and plain armor vest, pump shotgun across body, sidearm holster. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "corporate-trooper",
+      "file": "corporate-trooper-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a disciplined corporate trooper in lightweight tactical armor, modern assault rifle and sidearm holster. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "gang-enforcer",
+      "file": "gang-enforcer-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a gang enforcer in heavy layered dark gang armor, a sword in one hand, sidearm holster. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "gang-breacher",
+      "file": "gang-breacher-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a gang shotgun breacher in worn colored gang jacket and plain armor vest, pump shotgun across body, sidearm holster. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "gang-breacher",
+      "file": "gang-breacher-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a gang shotgun breacher in worn colored gang jacket and plain armor vest, pump shotgun across body, sidearm holster. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "corporate-trooper",
+      "file": "corporate-trooper-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a disciplined corporate trooper in lightweight tactical armor, modern assault rifle and sidearm holster. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "elite-sniper",
+      "file": "elite-sniper-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an elite sniper in urban camouflage, scarf, long precision rifle and sidearm holster. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "gang-enforcer",
+      "file": "gang-enforcer-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a gang enforcer in heavy layered dark gang armor, a sword in one hand, sidearm holster. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "corporate-trooper",
+      "file": "corporate-trooper-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a disciplined corporate trooper in lightweight tactical armor, modern assault rifle and sidearm holster. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "elite-sniper",
+      "file": "elite-sniper-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an elite sniper in urban camouflage, scarf, long precision rifle and sidearm holster. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "elite-sniper",
+      "file": "elite-sniper-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an elite sniper in urban camouflage, scarf, long precision rifle and sidearm holster. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "assault-specialist",
+      "file": "assault-specialist-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an agile assault specialist in light tactical armor, compact heavy submachine gun across the chest and sheathed combat knife. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mercenary-commander",
+      "file": "mercenary-commander-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an experienced mercenary commander in light armor under a tactical coat, assault rifle, large sidearm holster and headset. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "assault-specialist",
+      "file": "assault-specialist-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an agile assault specialist in light tactical armor, compact heavy submachine gun across the chest and sheathed combat knife. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mercenary-commander",
+      "file": "mercenary-commander-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an experienced mercenary commander in light armor under a tactical coat, assault rifle, large sidearm holster and headset. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "assault-specialist",
+      "file": "assault-specialist-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an agile assault specialist in light tactical armor, compact heavy submachine gun across the chest and sheathed combat knife. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-berserker",
+      "file": "cyberpsycho-berserker-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a muscular cyberpsycho berserker with two mechanical forearms and extended curved mantis blades, enhanced limbs and lightweight torn tactical armor; no gun, no gore. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mercenary-commander",
+      "file": "mercenary-commander-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an experienced mercenary commander in light armor under a tactical coat, assault rifle, large sidearm holster and headset. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-gunner",
+      "file": "cyberpsycho-gunner-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a huge cyberpsycho heavy gunner in heavy battered armor with reinforced mechanical limbs, heavy submachine gun and metal pipe strapped to one side; no gore. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-berserker",
+      "file": "cyberpsycho-berserker-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a muscular cyberpsycho berserker with two mechanical forearms and extended curved mantis blades, enhanced limbs and lightweight torn tactical armor; no gun, no gore. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-gunner",
+      "file": "cyberpsycho-gunner-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a huge cyberpsycho heavy gunner in heavy battered armor with reinforced mechanical limbs, heavy submachine gun and metal pipe strapped to one side; no gore. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-stalker",
+      "file": "cyberpsycho-stalker-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a lean cyberpsycho stalker with augmented limbs, thin glowing monofilament wire arcing near one wrist, close-fitting lightweight dark protective clothes; no gun, no gore. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-stalker",
+      "file": "cyberpsycho-stalker-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a lean cyberpsycho stalker with augmented limbs, thin glowing monofilament wire arcing near one wrist, close-fitting lightweight dark protective clothes; no gun, no gore. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-berserker",
+      "file": "cyberpsycho-berserker-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a muscular cyberpsycho berserker with two mechanical forearms and extended curved mantis blades, enhanced limbs and lightweight torn tactical armor; no gun, no gore. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-gunner",
+      "file": "cyberpsycho-gunner-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a huge cyberpsycho heavy gunner in heavy battered armor with reinforced mechanical limbs, heavy submachine gun and metal pipe strapped to one side; no gore. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "cyberpsycho-stalker",
+      "file": "cyberpsycho-stalker-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a lean cyberpsycho stalker with augmented limbs, thin glowing monofilament wire arcing near one wrist, close-fitting lightweight dark protective clothes; no gun, no gore. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "police-officer",
+      "file": "police-officer-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a patrol police officer in a practical navy uniform and light armor vest, service pistol lowered, cuffs, radio and holstered baton, no real-world insignia. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "police-officer",
+      "file": "police-officer-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a patrol police officer in a practical navy uniform and light armor vest, service pistol lowered, cuffs, radio and holstered baton, no real-world insignia. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "maxtac-operator",
+      "file": "maxtac-operator-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an elite cyberpsycho-response operator with facial cybernetics, advanced lightweight black and deep-blue armor, assault rifle, heavy pistol holster and reinforced limbs. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "maxtac-operator",
+      "file": "maxtac-operator-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an elite cyberpsycho-response operator with facial cybernetics, advanced lightweight black and deep-blue armor, assault rifle, heavy pistol holster and reinforced limbs. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "police-officer",
+      "file": "police-officer-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a patrol police officer in a practical navy uniform and light armor vest, service pistol lowered, cuffs, radio and holstered baton, no real-world insignia. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "maxtac-operator",
+      "file": "maxtac-operator-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: an elite cyberpsycho-response operator with facial cybernetics, advanced lightweight black and deep-blue armor, assault rifle, heavy pistol holster and reinforced limbs. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "vip",
+      "file": "vip-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a wealthy influential VIP in elegant futuristic formalwear with subtle armored tailoring, luxurious accessories and composed visible face; no visible gun, clearly a civilian rather than a soldier. Distinct adult man, dark skin, shaved head, restrained red accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "bodyguard",
+      "file": "bodyguard-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a professional close-protection bodyguard in a tailored tactical suit over light armor, discreet earpiece and radio, very heavy pistol safely lowered, a holstered compact baton, alert protective stance. Distinct adult man, dark skin, shaved head, restrained red accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "vip",
+      "file": "vip-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a wealthy influential VIP in elegant futuristic formalwear with subtle armored tailoring, luxurious accessories and composed visible face; no visible gun, clearly a civilian rather than a soldier. Distinct adult woman, light brown skin, short black hair, muted blue accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "bodyguard",
+      "file": "bodyguard-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a professional close-protection bodyguard in a tailored tactical suit over light armor, discreet earpiece and radio, very heavy pistol safely lowered, a holstered compact baton, alert protective stance. Distinct adult woman, light brown skin, short black hair, muted blue accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "vip",
+      "file": "vip-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a wealthy influential VIP in elegant futuristic formalwear with subtle armored tailoring, luxurious accessories and composed visible face; no visible gun, clearly a civilian rather than a soldier. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "bodyguard",
+      "file": "bodyguard-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a professional close-protection bodyguard in a tailored tactical suit over light armor, discreet earpiece and radio, very heavy pistol safely lowered, a holstered compact baton, alert protective stance. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "vip",
+      "file": "vip-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a wealthy influential VIP in elegant futuristic formalwear with subtle armored tailoring, luxurious accessories and composed visible face; no visible gun, clearly a civilian rather than a soldier. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "doorman",
+      "file": "doorman-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a powerful nightclub bouncer with a discrete protective vest under dark smart streetwear, earpiece, strong arms, baton on belt and cuffs, watchful calm visible face; no gun. Distinct adult man, dark skin, shaved head, restrained red accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "bodyguard",
+      "file": "bodyguard-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a professional close-protection bodyguard in a tailored tactical suit over light armor, discreet earpiece and radio, very heavy pistol safely lowered, a holstered compact baton, alert protective stance. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "vip",
+      "file": "vip-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a wealthy influential VIP in elegant futuristic formalwear with subtle armored tailoring, luxurious accessories and composed visible face; no visible gun, clearly a civilian rather than a soldier. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "doorman",
+      "file": "doorman-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a powerful nightclub bouncer with a discrete protective vest under dark smart streetwear, earpiece, strong arms, baton on belt and cuffs, watchful calm visible face; no gun. Distinct adult woman, light brown skin, short black hair, muted blue accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "bodyguard",
+      "file": "bodyguard-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a professional close-protection bodyguard in a tailored tactical suit over light armor, discreet earpiece and radio, very heavy pistol safely lowered, a holstered compact baton, alert protective stance. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "doorman",
+      "file": "doorman-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a powerful nightclub bouncer with a discrete protective vest under dark smart streetwear, earpiece, strong arms, baton on belt and cuffs, watchful calm visible face; no gun. Distinct older adult man, weathered face, grey hair, muted olive accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ceiling-autogun",
+      "file": "ceiling-autogun-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one automated ceiling-mounted assault-rifle security turret, clearly hanging downward from an overhead ceiling plate on a short articulated mounting arm, sensor camera and one rifle barrel, no people, no floor tripod, attachment to ceiling unmistakable. Gunmetal steel housing, red sensor light and industrial warning stripes, front three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "doorman",
+      "file": "doorman-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a powerful nightclub bouncer with a discrete protective vest under dark smart streetwear, earpiece, strong arms, baton on belt and cuffs, watchful calm visible face; no gun. Distinct adult woman, dark skin, braided hair, dark violet accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "doorman",
+      "file": "doorman-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: a powerful nightclub bouncer with a discrete protective vest under dark smart streetwear, earpiece, strong arms, baton on belt and cuffs, watchful calm visible face; no gun. Distinct androgynous adult, tan skin, short copper hair, charcoal and amber accents. Exactly one adult, entire body from head to boots centered, face visible, narrow margins, gear held close. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ceiling-autogun",
+      "file": "ceiling-autogun-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one automated ceiling-mounted assault-rifle security turret, clearly hanging downward from an overhead ceiling plate on a short articulated mounting arm, sensor camera and one rifle barrel, no people, no floor tripod, attachment to ceiling unmistakable. Weathered orange industrial casing with grey hardware, green sensor and rugged maintenance fittings. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ceiling-autogun",
+      "file": "ceiling-autogun-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one automated ceiling-mounted assault-rifle security turret, clearly hanging downward from an overhead ceiling plate on a short articulated mounting arm, sensor camera and one rifle barrel, no people, no floor tripod, attachment to ceiling unmistakable. Black low-profile angular casing, subtle cyan sensor, stealthy silhouette. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "floor-autogun",
+      "file": "floor-autogun-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact automated heavy-submachine-gun security turret on a low sturdy floor tripod, visible sensor pod, one weapon barrel and magazine, industrial security equipment, no people. Gunmetal steel housing, red sensor light and industrial warning stripes, front three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "floor-autogun",
+      "file": "floor-autogun-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact automated heavy-submachine-gun security turret on a low sturdy floor tripod, visible sensor pod, one weapon barrel and magazine, industrial security equipment, no people. White ceramic housing with dark panels, blue camera sensor, opposite three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "floor-autogun",
+      "file": "floor-autogun-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact automated heavy-submachine-gun security turret on a low sturdy floor tripod, visible sensor pod, one weapon barrel and magazine, industrial security equipment, no people. Military olive casing, amber sensor, reinforced utilitarian shape, side three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ground-drone",
+      "file": "ground-drone-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact tracked armed ground security robot with two caterpillar tracks, articulated heavy-submachine-gun mount and camera sensor mast, no human body, no people. White ceramic housing with dark panels, blue camera sensor, opposite three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "floor-autogun",
+      "file": "floor-autogun-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact automated heavy-submachine-gun security turret on a low sturdy floor tripod, visible sensor pod, one weapon barrel and magazine, industrial security equipment, no people. Black low-profile angular casing, subtle cyan sensor, stealthy silhouette. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ground-drone",
+      "file": "ground-drone-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact tracked armed ground security robot with two caterpillar tracks, articulated heavy-submachine-gun mount and camera sensor mast, no human body, no people. Military olive casing, amber sensor, reinforced utilitarian shape, side three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "floor-autogun",
+      "file": "floor-autogun-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact automated heavy-submachine-gun security turret on a low sturdy floor tripod, visible sensor pod, one weapon barrel and magazine, industrial security equipment, no people. Weathered orange industrial casing with grey hardware, green sensor and rugged maintenance fittings. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ground-drone",
+      "file": "ground-drone-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact tracked armed ground security robot with two caterpillar tracks, articulated heavy-submachine-gun mount and camera sensor mast, no human body, no people. Black low-profile angular casing, subtle cyan sensor, stealthy silhouette. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ground-drone",
+      "file": "ground-drone-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact tracked armed ground security robot with two caterpillar tracks, articulated heavy-submachine-gun mount and camera sensor mast, no human body, no people. Gunmetal steel housing, red sensor light and industrial warning stripes, front three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ground-drone",
+      "file": "ground-drone-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one compact tracked armed ground security robot with two caterpillar tracks, articulated heavy-submachine-gun mount and camera sensor mast, no human body, no people. Weathered orange industrial casing with grey hardware, green sensor and rugged maintenance fittings. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mini-air-drone",
+      "file": "mini-air-drone-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one small armed quadrotor security drone hovering, four rotors and a stabilized very-heavy-pistol sized weapon beneath its camera pod, clearly a compact flying robot rather than a helicopter, no people. White ceramic housing with dark panels, blue camera sensor, opposite three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mini-air-drone",
+      "file": "mini-air-drone-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one small armed quadrotor security drone hovering, four rotors and a stabilized very-heavy-pistol sized weapon beneath its camera pod, clearly a compact flying robot rather than a helicopter, no people. Gunmetal steel housing, red sensor light and industrial warning stripes, front three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mini-air-drone",
+      "file": "mini-air-drone-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one small armed quadrotor security drone hovering, four rotors and a stabilized very-heavy-pistol sized weapon beneath its camera pod, clearly a compact flying robot rather than a helicopter, no people. Military olive casing, amber sensor, reinforced utilitarian shape, side three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mini-air-drone",
+      "file": "mini-air-drone-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one small armed quadrotor security drone hovering, four rotors and a stabilized very-heavy-pistol sized weapon beneath its camera pod, clearly a compact flying robot rather than a helicopter, no people. Black low-profile angular casing, subtle cyan sensor, stealthy silhouette. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "air-swarm",
+      "file": "air-swarm-portrait-4.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one coherent cloud of tiny flying security drones with fine glinting cutting-wire surfaces, clustered into a readable threatening swarm in an industrial corridor, many tiny machines but one swarm entity, no humanoid, no gore. Black low-profile angular casing, subtle cyan sensor, stealthy silhouette. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "mini-air-drone",
+      "file": "mini-air-drone-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one small armed quadrotor security drone hovering, four rotors and a stabilized very-heavy-pistol sized weapon beneath its camera pod, clearly a compact flying robot rather than a helicopter, no people. Weathered orange industrial casing with grey hardware, green sensor and rugged maintenance fittings. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "air-swarm",
+      "file": "air-swarm-portrait-5.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one coherent cloud of tiny flying security drones with fine glinting cutting-wire surfaces, clustered into a readable threatening swarm in an industrial corridor, many tiny machines but one swarm entity, no humanoid, no gore. Weathered orange industrial casing with grey hardware, green sensor and rugged maintenance fittings. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "air-swarm",
+      "file": "air-swarm-portrait.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one coherent cloud of tiny flying security drones with fine glinting cutting-wire surfaces, clustered into a readable threatening swarm in an industrial corridor, many tiny machines but one swarm entity, no humanoid, no gore. Gunmetal steel housing, red sensor light and industrial warning stripes, front three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "air-swarm",
+      "file": "air-swarm-portrait-2.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one coherent cloud of tiny flying security drones with fine glinting cutting-wire surfaces, clustered into a readable threatening swarm in an industrial corridor, many tiny machines but one swarm entity, no humanoid, no gore. White ceramic housing with dark panels, blue camera sensor, opposite three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "air-swarm",
+      "file": "air-swarm-portrait-3.jpg",
+      "prompt": "Create ONE finished vertical 2:3 cyberpunk tabletop RPG paper-pawn illustration. Subject: one coherent cloud of tiny flying security drones with fine glinting cutting-wire surfaces, clustered into a readable threatening swarm in an industrial corridor, many tiny machines but one swarm entity, no humanoid, no gore. Military olive casing, amber sensor, reinforced utilitarian shape, side three-quarter view. Show the entire machine or swarm entity centered and large, all mounting hardware, rotors or tracks visible, narrow margins. Gritty realistic painted premium RPG concept art, believable materials, subdued futuristic industrial urban setting, restrained teal and amber lighting, strong readable silhouette at 22mm wide and 40mm high. This is a new distinct visual variant. No writing, letters, logo, border, watermark, grid or collage."
+    },
+    {
+      "id": "ceiling-autogun",
+      "file": "ceiling-autogun-portrait-2.jpg",
+      "prompt": "One vertical 2:3 finished painted illustration for an imaginary science-fiction tabletop roleplaying game. A fictional ceiling sentry prop, visibly suspended from the ceiling by a short articulated arm and overhead mounting plate. Smooth chunky external robot casing, white ceramic shell and a blue glowing sensor, and one stylized short barrel pointing diagonally downward. The entire suspended prop and ceiling connection are visible, large and centered. No people. Gritty painterly RPG art, restrained teal and amber lighting, futuristic room background, strong clear silhouette for a 22mm paper pawn. Nontechnical fictional concept art only: no cutaway, internal mechanism, assembly details, diagrams, dimensions, real model names, writing, grid, border or watermark."
+    },
+    {
+      "id": "ceiling-autogun",
+      "file": "ceiling-autogun-portrait-3.jpg",
+      "prompt": "One vertical 2:3 finished painted illustration for an imaginary science-fiction tabletop roleplaying game. A fictional ceiling sentry prop, visibly suspended from the ceiling by a short articulated arm and overhead mounting plate. Smooth chunky external robot casing, olive painted shell and an amber glowing sensor, and one stylized short barrel pointing diagonally downward. The entire suspended prop and ceiling connection are visible, large and centered. No people. Gritty painterly RPG art, restrained teal and amber lighting, futuristic room background, strong clear silhouette for a 22mm paper pawn. Nontechnical fictional concept art only: no cutaway, internal mechanism, assembly details, diagrams, dimensions, real model names, writing, grid, border or watermark."
+    }
+  ],
+  "encoding": "JPEG quality 88; original resolution preserved; generated PNG originals remain in the image-generation output folder."
+}
