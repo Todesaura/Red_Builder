@@ -74,7 +74,7 @@ test('Stockwerkhilfen unterscheiden Datei, Passwort, Kontrolle, ICE-Ziele und D�
  const a=createNetArchitecture(),f=a.floors[1];f.type='file';let text=JSON.stringify(netFloorExplanation(a,f,rules));assert.match(text,/Eye-Dee/);assert.match(text,/keine NET-Aktion/);
  f.type='password';text=JSON.stringify(netFloorExplanation(a,f,rules));assert.match(text,/Backdoor/);assert.match(text,/blockiert/);
  f.type='control';f.demon='imp';text=JSON.stringify(netFloorExplanation(a,f,rules));assert.match(text,/15/);assert.match(text,/jeder Kontrollknoten/);assert.match(text,/gemeinsame Initiative/);assert.match(text,/sofort/);
- f.type='ice';f.ice=['net-ice-wisp','net-ice-dragon'];text=JSON.stringify(netFloorExplanation(a,f,rules));assert.match(text,/Irrlicht/);assert.match(text,/Drache/);assert.match(text,/Ohne solche Ziele greift es den Netrunner nicht an/);assert.match(text,/eigene Integrit채t/);
+ f.type='ice';f.ice=['net-ice-wisp','net-ice-dragon'];text=JSON.stringify(netFloorExplanation(a,f,rules));assert.match(text,/Irrlicht/);assert.match(text,/Drache/);assert.match(text,/Ohne solche Ziele greift es den Netrunner nicht an/);assert.match(text,/Integrit채t f체r jedes ICE getrennt/);
 });
 
 test('UI zeigt ausw채hlbare Stockwerke, Erkl채rungen und sicheren Text ohne HTML aus Notizen',()=>{

@@ -36,7 +36,10 @@ test('ICE-Kampf enthält beide Würfe für Kontakt, Runde, eigenen Zap und Slide
  const a=example(),content=plain(netFloorExplanation(a,a.floors[1],rules));
  assert.match(content,/Höllenhund/);assert.match(content,/____ \/ 20/);assert.match(content,/SL 6 \+ 1W10/);assert.match(content,/SL 2 \+ 1W10/);
  assert.match(content,/ohne weiteren Angriffswurf/);assert.match(content,/Ab der nächsten Runde/);assert.match(content,/übrigen NET-Aktionen/);
- assert.match(content,/ohne Programm/);assert.match(content,/1W6 von den 20 Integrität/);assert.match(content,/Zap auch mehrfach/);assert.match(content,/Nur ein Slide-Versuch/);
+ assert.match(content,/ohne Programm/);assert.match(content,/1W6 von der aktuellen Integrität dieses ICE/);assert.match(content,/Zap auch mehrfach/);assert.match(content,/Nur ein Slide-Versuch/);
+ assert.match(content,/Integrität für jedes ICE getrennt/);assert.match(content,/Schaden an ICE 1 ziehst du nur bei ICE 1 ab/);
+ assert.match(content,/zuerst für jedes ausgelöste ICE/);assert.match(content,/Danach ist der Spieler weiter am Zug/);
+ assert.match(content,/Die ICE greifen nicht nach jeder Spieleraktion erneut an/);assert.match(content,/eigenen Zug mit genau einem Angriff/);
  a.floors[1].ice=['net-ice-dragon'];const antiProgram=plain(netFloorExplanation(a,a.floors[1],rules));
  assert.match(antiProgram,/Ohne solche Ziele greift es den Netrunner nicht an/);assert.match(antiProgram,/Verteidigung des angegriffenen Programms/);assert.match(antiProgram,/nicht (?:von den|die) TP/);
 });
