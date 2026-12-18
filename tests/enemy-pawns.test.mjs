@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {PDFDocument} from '../vendor/pdf-lib/pdf-lib.esm.min.js';
+import {PDFDocument,rgb} from '../vendor/pdf-lib/pdf-lib.esm.min.js';
 import {ENEMY_TYPES, PAWNS_PER_PAGE, selectedEnemyPawns, generateEnemyPawns} from '../js/enemy-pawns.js';
 import {ENEMY_PROFILES,enemyProfileData} from '../js/enemy-profiles.js';
 import {rules} from './helpers/pdf-fixture.mjs';
@@ -118,14 +118,14 @@ test('Gegnerwerte verwenden geänderte Katalogwerte und berücksichtigen Rüstun
   assert.deepEqual(ENEMY_PROFILES,before);
 });
 
-test('Standarddruck enthält zu jeder Figur eine passende Wertekarte ohne Überlappung; reiner Figurendruck bleibt möglich',async()=>{
+test('Standarddruck druckt jeden Typ einmal mit Statuszeilen für alle Figuren; reiner Figurendruck bleibt möglich',async()=>{
   const fontBytes=await readFile(new URL('../vendor/fonts/Ubuntu-R.ttf',import.meta.url));
   const portraitBytes=Object.fromEntries(await Promise.all(ENEMY_TYPES.flatMap(type=>type.portraits).map(async portrait=>[portrait,await readFile(new URL('../'+portrait,import.meta.url))])));
   const quantities={boostganger:7,'street-ganger':1,'gang-veteran':1,sniper:1},before=structuredClone(quantities);
   const result=await generateEnemyPawns(quantities,{fontBytes,portraitBytes,equipmentRules:rules.equipmentRules,skillRules:rules.skillRules});
   const pdf=await PDFDocument.load(result.bytes),pawns=selectedEnemyPawns(quantities);
-  assert.equal(pdf.getPageCount(),6);assert.equal(result.statLayouts.length,pawns.length);
-  assert.deepEqual(result.statLayouts.map(({id,number,portrait})=>({id,number,portrait})),pawns.map(({id,number,portrait})=>({id,number,portrait})));
+  assert.equal(pdf.getPageCount(),4);assert.equal(result.statLayouts.length,4);
+  assert.deepEqual(result.statLayouts.flatMap(layout=>layout.trackers.map(row=>({id:layout.id,number:row.number,portrait:row.portrait}))),pawns.map(({id,number,portrait})=>({id,number,portrait})));
   for(const layout of result.statLayouts){
     assert.ok(layout.contentBottom>=layout.trackerTop,layout.id);
     assert.ok(layout.bottom>=24);assert.ok(layout.page>=1);
@@ -135,6 +135,42 @@ test('Standarddruck enthält zu jeder Figur eine passende Wertekarte ohne Überl
     assert.ok(Math.abs(page.getHeight()-297*72/25.4)<.01);
   }
   assert.match(result.filename,/Werteblaetter/);assert.deepEqual(quantities,before);
+});
+
+async function groupedStatFixture(quantities){
+ const {drawEnemyStatSheets}=await import('../js/pdf-enemy-stats.js');
+ const {default:fontkit}=await import('../vendor/fontkit/fontkit.es.min.js');
+ const pdf=await PDFDocument.create();pdf.registerFontkit(fontkit);
+ const font=await pdf.embedFont(await readFile(new URL('../vendor/fonts/Ubuntu-R.ttf',import.meta.url)));
+ const image=await pdf.embedJpg(await readFile(new URL('../data/enemies/bodyguard-portrait.jpg',import.meta.url)));
+ const pawns=selectedEnemyPawns(quantities),images=new Map(pawns.map(p=>[p.portrait,image])),texts=[],add=pdf.addPage.bind(pdf);
+ pdf.addPage=(...args)=>{const page=add(...args),draw=page.drawText.bind(page);page.drawText=(value,options)=>{
+  texts.push(String(value));assert.ok(options.x+options.font.widthOfTextAtSize(String(value),options.size)<page.getWidth()-20,String(value));
+  assert.ok(options.y>=24,String(value));draw(value,options);
+ };return page;};
+ return {pdf,pawns,texts,layouts:drawEnemyStatSheets(pdf,pawns,images,rules,{font,rgb})};
+}
+
+test('Fünf Bodyguards bekommen ein gemeinsames Profil und fünf eigene TP-, SP-, Initiative- und Munitionszeilen',async()=>{
+ const {pdf,layouts,texts}=await groupedStatFixture({bodyguard:5});
+ assert.equal(pdf.getPageCount(),1);assert.equal(layouts.length,1);assert.equal(texts.filter(text=>text==='Bodyguard').length,1);
+ assert.deepEqual(layouts[0].numbers,[1,2,3,4,5]);assert.deepEqual(layouts[0].trackers.map(row=>row.number),[1,2,3,4,5]);
+ for(let number=1;number<=5;number++)assert.ok(texts.includes(`${number}: TP: ____ / 45    Kopf-SP: ____ / 0    Körper-SP: ____ / 11    Initiative: ____`));
+ assert.equal(texts.filter(text=>text.startsWith('Hauptwaffe: Magazin ____')).length,5);
+ assert.ok(layouts[0].trackers.every(row=>row.bottom>layouts[0].bottom+30));
+});
+
+test('Große Menschen- und Maschinengruppen behalten alle Nummern auf Fortsetzungsseiten ohne wiederholte Werteprofile',async()=>{
+ const {pdf,layouts,texts,pawns}=await groupedStatFixture({'maxtac-operator':50,'mini-air-drone':50});
+ assert.equal(layouts.length,2);assert.ok(pdf.getPageCount()>2);assert.equal(layouts.flatMap(l=>l.trackers).length,pawns.length);
+ for(const layout of layouts){
+  assert.deepEqual(layout.trackers.map(row=>row.number),Array.from({length:50},(_,i)=>i+1));
+  assert.ok(layout.trackers.some(row=>row.page!==layout.page));assert.ok(layout.trackers.every(row=>row.bottom>=24));
+  const name=ENEMY_TYPES.find(t=>t.id===layout.id).name;assert.equal(texts.filter(text=>text===name).length,1);
+ }
+ assert.equal(texts.filter(text=>/^\d+: TP:/.test(text)).length,50);
+ assert.equal(texts.filter(text=>/^\d+: Struktur-TP:/.test(text)).length,50);
+ assert.ok(texts.some(text=>text.includes('Gemeinsames Werteprofil auf Seite')));
 });
 
 test('Ersatzwaffen sind vollständig aus Katalog und tatsächlichen Fertigkeiten berechnet',()=>{

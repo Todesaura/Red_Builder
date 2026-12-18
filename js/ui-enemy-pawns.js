@@ -1,5 +1,5 @@
 import {escapeHtml as e} from './html.js';
-import {ENEMY_TYPES, PAWNS_PER_PAGE, ENEMY_STAT_CARDS_PER_PAGE, generateEnemyPawns, selectedEnemyPawns} from './enemy-pawns.js?v=pdftheme1';
+import {ENEMY_TYPES, PAWNS_PER_PAGE, generateEnemyPawns, selectedEnemyPawns} from './enemy-pawns.js?v=enemygroups1';
 import {ENEMY_PROFILES} from './enemy-profiles.js?v=enemies5';
 
 const form = document.getElementById('enemy-pawns-form');
@@ -24,9 +24,10 @@ document.getElementById('enemy-pawn-options').innerHTML = ENEMY_TYPES.map((type,
 const quantities = () => Object.fromEntries(new FormData(form));
 function update(clearStatus=true) {
   try {
-    const count = selectedEnemyPawns(quantities()).length;
-    const sheets=document.getElementById('enemy-include-stats').checked?Math.ceil(count/ENEMY_STAT_CARDS_PER_PAGE):0;
-    document.getElementById('enemy-pawns-total').textContent = `${count} Figuren · ${Math.ceil(count/PAWNS_PER_PAGE)} Figurenseite(n)${sheets?' + '+sheets+' Werteblatt-Seite(n)':''}`;
+    const pawns=selectedEnemyPawns(quantities()),count=pawns.length;
+    const profiles=document.getElementById('enemy-include-stats').checked?new Set(pawns.map(p=>p.id)).size:0;
+    const pages=Math.ceil(count/PAWNS_PER_PAGE);
+    document.getElementById('enemy-pawns-total').textContent = `${count} ${count===1?'Figur':'Figuren'} · ${pages} ${pages===1?'Figurenseite':'Figurenseiten'}${profiles?' + '+profiles+' '+(profiles===1?'gemeinsames Werteprofil':'gemeinsame Werteprofile')+' mit '+count+' '+(count===1?'Statuszeile':'Statuszeilen'):''}`;
     button.disabled = form.getAttribute('aria-busy') === 'true' || !form.checkValidity();
     if(clearStatus)status.textContent = '';
   } catch (error) {

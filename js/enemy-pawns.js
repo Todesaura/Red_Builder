@@ -1,7 +1,7 @@
 import {pdfTheme,drawPdfHeader,numberPdfPages} from './pdf-theme.js?v=pdftheme1';
 import {drawPawn, PAWN_HEIGHT_MM} from './pdf-pawn.js?v=pdftheme1';
 import {loadPdfAsset, FONT_URL, wrapPdfText} from './pdf-character.js?v=pdftheme1';
-import {drawEnemyStatSheets,ENEMY_STAT_CARDS_PER_PAGE} from './pdf-enemy-stats.js?v=pdftheme1';
+import {drawEnemyStatSheets,ENEMY_STAT_CARDS_PER_PAGE} from './pdf-enemy-stats.js?v=enemygroups1';
 import {ENEMY_PROFILES} from './enemy-profiles.js?v=enemies5';
 export {ENEMY_STAT_CARDS_PER_PAGE};
 

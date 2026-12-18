@@ -1,25 +1,30 @@
 import {pdfTheme,drawPdfHeader} from './pdf-theme.js?v=pdftheme1';
-import {drawMachineStatCard} from './pdf-enemy-machines.js?v=pdftheme1';
-import {enemyProfileData} from './enemy-profiles.js?v=enemies5';
+import {drawMachineStatCard} from './pdf-enemy-machines.js?v=enemygroups1';
+import {planEnemyStatSheets,drawEnemyTrackers,drawEnemyTrackerContinuation} from './pdf-enemy-tracking.js?v=enemygroups1';
 import {attributeLabel} from './attribute-labels.js';
 import {SINGLE_SHOT_DVS,AUTOFIRE_DVS,RANGE_BANDS} from './pdf-cheatsheet.js?v=pdftheme1';
 import {weaponProfile} from './weapon-options.js';
 import {wrapPdfText} from './pdf-character.js?v=pdftheme1';
 
+// Maximum for small groups; further status rows expand the profile's space.
 export const ENEMY_STAT_CARDS_PER_PAGE=2;
 export const enemyAmmoLabel=item=>item.ammoType==='ap'?'Panzerbrechend':item.ammoType==='incendiary'?'Brand':item.ammoType==='rubber'?'Gummi':item.id==='ammo-shell'?'Schrot':'Standard';
 const rangeKey=weapon=>weapon.id==='sniper-rifle'?'sniper':weaponProfile(weapon)==='single'?'pistol':weaponProfile(weapon);
 
 export function drawEnemyStatSheets(pdf,pawns,images,rules,{font,rgb}) {
   const {bold,ink,red,pale,white}=pdfTheme(pdf,rgb);
-  const layouts=[];let page;
-  for(let index=0;index<pawns.length;index++){
-    if(index%2===0){page=pdf.addPage([595.28,841.89]);drawPdfHeader(page,'GEGNERWERTE',{font,bold,rgb,margin:24,compact:true});}
-    const pawn=pawns[index],data=enemyProfileData(pawn.id,rules);
-    const x=24,top=index%2===0?812:420,width=547.28,bottom=top-380;
+  const layouts=[],byId=new Map(),firstPage=pdf.getPageCount();let page,pageIndex=-1;
+  for(const section of planEnemyStatSheets(pawns,rules,font)){
+    if(section.pageIndex!==pageIndex){page=pdf.addPage([595.28,841.89]);pageIndex=section.pageIndex;drawPdfHeader(page,'GEGNERWERTE',{font,bold,rgb,margin:24,compact:true});}
+    const {pawn,data,x,top,width,bottom}=section;
+    if(section.kind==='continuation'){
+      const trackers=drawEnemyTrackerContinuation(page,section,firstPage+section.profilePageIndex+1,{font,bold,rgb});
+      byId.get(pawn.id).trackers.push(...trackers.map(row=>({...row,page:pdf.getPageCount()-1})));continue;
+    }
     if(data.machine){
-      const layout=drawMachineStatCard(page,pawn,data,images.get(pawn.portrait),{font,bold,rgb,x,top,width,bottom});
-      layouts.push({...layout,page:pdf.getPageCount()-1});continue;
+      const layout=drawMachineStatCard(page,pawn,data,images.get(pawn.portrait),{font,bold,rgb,x,top,width,bottom,trackerRows:section.rows});
+      const record={...layout,numbers:section.numbers,page:pdf.getPageCount()-1,trackers:layout.trackers.map(row=>({...row,page:pdf.getPageCount()-1}))};
+      layouts.push(record);byId.set(pawn.id,record);continue;
     }
     const text=(value,dx,y,size=8,f=font,color=ink)=>page.drawText(String(value),{x:x+dx,y,font:f,size,color});
     const fitted=(value,dx,y,w,size=8,f=font,color=ink)=>{
@@ -34,8 +39,8 @@ export function drawEnemyStatSheets(pdf,pawns,images,rules,{font,rgb}) {
     const bar=(value,y)=>{page.drawRectangle({x:x+8,y:y-3,width:width-16,height:13,color:ink});text(value,13,y,8,bold,white);};
     page.drawRectangle({x,y:bottom,width,height:top-bottom,borderColor:rgb(.72,.76,.78),borderWidth:.6});
     page.drawImage(images.get(pawn.portrait),{x:x+8,y:top-59,width:32,height:48});
-    fitted(pawn.name+' '+pawn.number,50,top-20,width-62,15,bold,red);
-    text(data.difficulty+' · Projektprofil',50,top-33,9,bold);
+    fitted(pawn.name,50,top-20,width-62,15,bold,red);
+    text(`${data.difficulty} · Projektprofil · ${pawn.count} ${pawn.count===1?'Figur':'Figuren'} (Nr. ${pawn.number}${pawn.count>1?'-'+pawn.lastNumber:''})`,50,top-33,9,bold);
     paragraph(data.description,50,top-46,width-63,8);
     text(`TP ${data.derived.hp} · Schwer verwundet ab ${data.derived.wound} · Initiative ${data.derived.initiative}+1W10 · Bewegung ${data.attributes.MOVE.effective*2} m`,9,top-72,9,bold);
     text(`Kopf SP ${data.armor.headSP} / Körper SP ${data.armor.bodySP} · Ausweichen ${data.skills.find(s=>s.id==='evasion').base}+1W10 · ${data.attributes.REF.effective>=8?'Auch gegen Beschuss':'Keine Schussabwehr (REF < 8)'}`,9,top-85,8.5);
@@ -63,7 +68,7 @@ export function drawEnemyStatSheets(pdf,pawns,images,rules,{font,rgb}) {
       }
       if(auto){text('Dauerfeuer',13,y,7.5);AUTOFIRE_DVS[rangeKey(data.weapon)].forEach((dv,i)=>text(dv??'–',112+i*rangeWidth,y,8,bold));y-=11;}
       for(const entry of guns){
-        y=paragraph(`${entry.primary?'Hauptwaffe':'Ersatz'}: Magazin ____ / ${entry.loadedAmmo.rounds} ${enemyAmmoLabel(entry.loadedAmmo.item)} · Reserve ____ / ${entry.reserve.rounds} ${enemyAmmoLabel(entry.reserve.item)} Schuss`,13,y-1,width-26,7.8);
+        y=paragraph(`${entry.primary?'Hauptwaffe':'Ersatz'}: Startmagazin ${entry.loadedAmmo.rounds} ${enemyAmmoLabel(entry.loadedAmmo.item)} · Reserve ${entry.reserve.rounds} ${enemyAmmoLabel(entry.reserve.item)} Schuss je Figur`,13,y-1,width-26,7.8);
       }
       const specials=[...new Map(guns.flatMap(entry=>[entry.loadedAmmo.item,entry.reserve.item]).filter(item=>item.ammoType&&item.ammoType!=='basic').map(item=>[item.ammoType,item])).values()];
       for(const ammo of specials)y=paragraph(`${enemyAmmoLabel(ammo)}: ${ammo.description}`,13,y-1,width-26,7.5);
@@ -73,12 +78,13 @@ export function drawEnemyStatSheets(pdf,pawns,images,rules,{font,rgb}) {
     y=paragraph('Ausrüstung: '+data.equipment.join(' · '),13,y-2,width-26,7.5);
     y=paragraph('Taktik: '+data.tactics,13,y-2,width-26,7.5);
     if(!data.backup)y=paragraph(data.noBackup,13,y-1,width-26,7.5);
-    text(`TP: ____ / ${data.derived.hp}    Kopf-SP: ____ / ${data.armor.headSP}    Körper-SP: ____ / ${data.armor.bodySP}    Initiative: ____`,13,bottom+47,9,bold);
-    text(guns.length?'Nachladen / Sorte wechseln: 1 Aktion · Nahkampfwaffen: halben SP aufrunden.':'Keine Fernkampfwaffe · Faust/Fuß nutzt vollen SP; Nahkampfwaffen halben SP.',13,bottom+33,7.5);
-    text(`Schwer: -2 auf Aktionsproben. Bei 0 TP: Todesrettung 1W10 + Abzüge < ${data.derived.death}; natürliche 10 misslingt.`,13,bottom+19,7.5);
-    text('Projektprofil · Cyberpunk RED · Munition: Grundregelwerk S. 344–347 · Figurennummer gilt auch hier.',13,bottom+7,6.5,font,rgb(.35,.4,.43));
-    if(y<bottom+59)throw new Error('Das Gegnerwerteblatt ist zu umfangreich: '+pawn.name+' ('+(y-bottom).toFixed(1)+' frei)');
-    layouts.push({id:pawn.id,number:pawn.number,portrait:pawn.portrait,page:pdf.getPageCount()-1,contentBottom:y,trackerTop:bottom+59,bottom});
+    const trackers=drawEnemyTrackers(page,section.rows,{x,y:top-333,width,font,bold,rgb});
+    text(guns.length?'Nachladen / Sorte wechseln: 1 Aktion · Nahkampfwaffen: halben SP aufrunden.':'Keine Fernkampfwaffe · Faust/Fuß nutzt vollen SP; Nahkampfwaffen halben SP.',13,bottom+27,7.5);
+    text(`Schwer: -2 auf Aktionsproben. Bei 0 TP: Todesrettung 1W10 + Abzüge < ${data.derived.death}; natürliche 10 misslingt.`,13,bottom+16,7.5);
+    text('Projektprofil · Cyberpunk RED · Munition: Grundregelwerk S. 344-347 · Nummern wie auf den Figuren.',13,bottom+6,6.5,font,rgb(.35,.4,.43));
+    if(y<top-321)throw new Error('Das Gegnerwerteblatt ist zu umfangreich: '+pawn.name+' ('+(y-top+333).toFixed(1)+' frei)');
+    const record={id:pawn.id,numbers:section.numbers,portrait:pawn.portrait,page:pdf.getPageCount()-1,contentBottom:y,trackerTop:top-321,bottom,trackers:trackers.map(row=>({...row,page:pdf.getPageCount()-1}))};
+    layouts.push(record);byId.set(pawn.id,record);
   }
   return layouts;
 }

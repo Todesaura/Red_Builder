@@ -6,7 +6,7 @@
   <title>RED//BUILDER · Gegner & Werteblätter</title>
   <link rel="stylesheet" href="./styles.css?v=netbuilder1">
   <link rel="icon" href="./assets/favicon.svg">
-  <script type="module" src="./js/ui-enemy-pawns.js?v=pdftheme1"></script>
+  <script type="module" src="./js/ui-enemy-pawns.js?v=enemygroups1"></script>
 </head>
 <body>
   <main class="dm-main">
@@ -14,8 +14,8 @@
     <p>Wähle die Anzahl je Gegnertyp. Hat ein Typ mehrere Porträts, wechseln sie automatisch durch und beginnen anschließend von vorn. Jede Figur erhält eine Nummer und dasselbe Porträt auf Vorder- und Rückseite.</p>
     <p>Wie die Spielerfiguren haben sie einen 40 mm hohen und 22 mm breiten Bildkörper. Die 14-mm-Stecklaschen bieten 1 cm zusätzlichen Abstand zwischen Name und Halterung. Drucke das PDF in tatsächlicher Größe (100 %).</p>
     <form id="enemy-pawns-form">
-      <label><input type="checkbox" id="enemy-include-stats" checked> Werteblätter hinzufügen · zwei Gegner pro A4-Seite</label>
-      <p>Jeder Gegner erhält ein eigenes Werteblatt mit passendem Bild und derselben Nummer wie seine Figur. Die 27 Figuren- und Systemtypen sind eigene Projektprofile unterschiedlicher Stärke. Alle haben mindestens fünf Motive. Haupt- und Ersatzwaffen, geladene Munition und Reserven stehen auf dem Werteblatt.</p>
+      <label><input type="checkbox" id="enemy-include-stats" checked> Werteblätter hinzufügen – ein gemeinsames Profil je Gegnertyp</label>
+      <p>Werte, Waffen und Taktik stehen pro Gegnertyp einmal im PDF. Darunter erhält jede Figur eine eigene nummerierte Statuszeile für TP, Panzerung und Initiative sowie Felder für ihre Munition. Die Nummern entsprechen den Gegnerfiguren. Große Gruppen bekommen bei Bedarf weitere Statusseiten. Die 27 Figuren- und Systemtypen sind eigene Projektprofile unterschiedlicher Stärke.</p>
       <div class="enemy-pawn-options" id="enemy-pawn-options"></div>
       <div class="play-tracker-actions"><strong id="enemy-pawns-total" aria-live="polite"></strong><button type="submit" class="primary" id="enemy-pawns-download" disabled>Druck-PDF erstellen</button></div>
     </form>
