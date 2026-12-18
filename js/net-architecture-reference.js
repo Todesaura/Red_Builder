@@ -1,4 +1,5 @@
-import {NET_TYPES,NET_DEMONS,NET_DEVICES,floorNumber,netTraversal,netIceCatalog} from './net-architecture.js?v=netbuilder1';
+import {NET_TYPES,NET_DEMONS,NET_DEVICES,floorNumber,netTraversal,netIceCatalog} from './net-architecture.js?v=nethostile1';
+import {hostileControl,activeNetDemon,hostileNetrunnerCards} from './net-hostile-runner.js?v=nethostile1';
 
 export const NET_QUICK_GUIDE=[
  ['Der Wert auf dem Charakterbogen',[
@@ -28,9 +29,12 @@ const deviceHelp={
  custom:'Der Spieler kann die hier beschriebene angeschlossene Gerätefunktion bedienen.'
 };
 
-export function netFloorSummary(f,rules){
+export function netFloorSummary(f,rules,a){
  if(f.type==='ice')return f.ice.map(id=>netIceCatalog(rules).find(i=>i.id===id)?.name??id).join(' + ');
- if(f.type==='control')return `${NET_DEVICES[f.device]} · SG ${f.dv}${f.demon?' · '+NET_DEMONS[f.demon].name:''}`;
+ if(f.type==='control'){
+  const held=a&&hostileControl(a,f.id);
+  return `${NET_DEVICES[f.device]} · ${held?'Gegner hält: '+held.roll:'SG '+f.dv}${f.demon&&!held?' · '+NET_DEMONS[f.demon].name:''}`;
+ }
  return ['password','file'].includes(f.type)?`SG ${f.dv}`:'Frei passierbar';
 }
 
@@ -75,9 +79,11 @@ export function netFloorExplanation(a,f,rules){
   paragraphs.push('**Mitnehmen:** Eine gefundene Datei zu kopieren kostet keine NET-Aktion, auch ohne erfolgreiche Identifikation. Die Datei sperrt den Weg nicht.');
  }
  if(f.type==='control'){
-  paragraphs.push(`**Übernehmen: Control, 1 NET-Aktion.** Spieler **Schnittstellen-Rang + 1W10** gegen **SG ${f.dv}**; höher übernimmt den Knoten. Hält bereits ein anderer Netrunner oder Dämon den Knoten, muss stattdessen dessen bisheriger Kontrollwurf übertroffen werden.`);
+  const held=hostileControl(a,f.id);
+  paragraphs.push(held?`**Bereits vom feindlichen Netrunner übernommen: Kontrollwurf ${held.roll}.** Spieler **Schnittstellen-Rang + 1W10** gegen **${held.roll}**, 1 NET-Aktion Control. Nur höher übernimmt den Knoten; Gleichstand reicht nicht. Den neuen Kontrollwurf für Rückeroberungen notieren. Der normale SG ${f.dv} gilt erst wieder, wenn kein anderer Controller den Knoten hält.`:`**Übernehmen: Control, 1 NET-Aktion.** Spieler **Schnittstellen-Rang + 1W10** gegen **SG ${f.dv}**; höher übernimmt den Knoten. Hält bereits ein anderer Netrunner oder Dämon den Knoten, muss stattdessen dessen bisheriger Kontrollwurf übertroffen werden.`);
   paragraphs.push(`**Danach bedienen: weitere 1 NET-Aktion.** Jeder Kontrollknoten darf nur einmal pro Zug aktiviert werden. ${deviceHelp[f.device]}`);
-  if(f.demon)paragraphs.push(...demonInstructions(a,f));
+  if(activeNetDemon(a,f))paragraphs.push(...demonInstructions(a,f));
+  else if(held&&f.demon)paragraphs.push('**Missionsstart:** Der hier eingetragene Dämon ist bereits ausgeschaltet. Er erhält keinen zusätzlichen Zug; der menschliche Netrunner steuert die Anlage.');
  }
  if(f.type==='ice')paragraphs.push(...iceInstructions(f,rules));
  if(a.virus.enabled&&a.virus.targetId===f.id)paragraphs.push(`**Virus-Auftrag:** ${a.virus.effect} Hier am untersten Stockwerk darf der Spieler die vereinbarten **${a.virus.actions} NET-Aktion(en)** investieren und **Schnittstellen-Rang + 1W10 gegen SG ${a.virus.dv}** würfeln. Erfolg: vereinbarte bleibende Änderung; nach Fehlschlag erst bei verbesserten Chancen erneut versuchen.`);
@@ -86,7 +92,7 @@ export function netFloorExplanation(a,f,rules){
 }
 
 export function netReferenceCards(a,rules){
- const cards=[...NET_QUICK_GUIDE];
+ const cards=[...NET_QUICK_GUIDE,...hostileNetrunnerCards(a)];
  for(const {floor:f} of netTraversal(a)){
   const [title,paragraphs]=netFloorExplanation(a,f,rules);
   if(f.type==='ice'){
@@ -100,7 +106,7 @@ export function netReferenceCards(a,rules){
     group.push(p);
    }
    cards.push([groupTitle,group]);
-  }else if(f.type==='control'&&f.demon){
+  }else if(activeNetDemon(a,f)){
    const split=paragraphs.findIndex(p=>p.startsWith(`**${NET_DEMONS[f.demon].name} im NET`));
    cards.push([title,paragraphs.slice(0,split)],[`STOCKWERK ${floorNumber(a,f.id)} / DÄMON ${NET_DEMONS[f.demon].name}`,paragraphs.slice(split)]);
   }else cards.push([title,paragraphs]);

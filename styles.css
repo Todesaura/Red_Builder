@@ -1610,6 +1610,12 @@ input::placeholder {
 .net-main textarea:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .net-main small { color:var(--muted); line-height:1.6; display:block; }
 .net-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:14px 0; }
+.net-hostile > p,.net-hostile > small { margin:12px 0; }
+.net-hostile > h3 { margin-top:22px; }
+.net-held-controls { display:grid; gap:12px; margin:16px 0; }
+.net-held-control { display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:12px; border:1px solid var(--line); }
+.net-held-control > label:first-child { flex:1 1 240px; }
+.net-held-control > label:last-child:not(:first-child) { flex:0 1 270px; }
 .net-random { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
 .net-random > div { flex:1 1 270px; }.net-random > label { min-width:190px; }
 .net-random h2 { margin-bottom:8px!important; }

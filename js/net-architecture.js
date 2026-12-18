@@ -1,3 +1,4 @@
+import {createHostileNetrunner,validateHostileNetrunner,hostileNetrunnerIssues,pruneHostileNetrunner,activeNetDemon} from './net-hostile-runner.js?v=nethostile1';
 export const NET_STORAGE_KEY='red-builder.net-architecture.v1';
 export const NET_TYPES={empty:'Leere Ebene',password:'Passwort',file:'Datei',control:'Kontrollknoten',ice:'Schwarzes ICE'};
 export const NET_DVS=[6,8,10,12];
@@ -26,7 +27,7 @@ export function newNetFloor(id,parentId=null,type='empty'){
 }
 export function createNetArchitecture(){
  return {version:1,name:'',access:'',objective:'',notes:'',difficulty:'custom',nextId:4,
-  virus:{enabled:false,targetId:'',dv:8,actions:2,effect:''},
+  virus:{enabled:false,targetId:'',dv:8,actions:2,effect:''},hostile:createHostileNetrunner(),
   floors:[newNetFloor('floor-1'),newNetFloor('floor-2','floor-1'),newNetFloor('floor-3','floor-2')]};
 }
 export const netIceCatalog=rules=>(rules.equipmentRules??rules).items.filter(item=>item.netrunner?.group==='ice');
@@ -67,6 +68,7 @@ export function validateNetArchitecture(input,rules){
  if(a.nextId>10000000)throw Error('Die Stockwerk-IDs sind zu groß.');
  const v=input.virus;if(!v||typeof v.enabled!=='boolean'||typeof v.targetId!=='string'||!NET_DVS.includes(v.dv)||!Number.isInteger(v.actions)||v.actions<1||v.actions>20)throw Error('Ungültiger Virus-Plan.');
  a.virus={enabled:v.enabled,targetId:text(v.targetId,'Virus-Ziel',32),dv:v.dv,actions:v.actions,effect:text(v.effect,'Virus-Wirkung',800)};
+ a.hostile=validateHostileNetrunner(input.hostile,a.floors);
  return a;
 }
 
@@ -74,7 +76,7 @@ export function netArchitectureIssues(a){
  const errors=[],warnings=[],rows=netTraversal(a),count=a.floors.length;
  const controls=a.floors.filter(f=>f.type==='control'),maxControls=count<=6?2:count<=12?3:Infinity;
  if(controls.length>maxControls)errors.push(`Bei ${count} Stockwerken sind höchstens ${maxControls} Kontrollknoten vorgesehen. Wandle einen Knoten um oder ergänze Stockwerke.`);
- const demons=controls.filter(f=>f.demon);
+ const demons=controls.filter(f=>activeNetDemon(a,f));
  if(demons.length>Math.ceil(count/6))errors.push(`Für ${count} Stockwerke sind höchstens ${Math.ceil(count/6)} Dämonen vorgesehen. Entferne einen Dämon.`);
  if(!a.name.trim())warnings.push('Gib der Architektur einen Namen, damit du das PDF später wiedererkennst.');
  if(!a.access.trim())warnings.push('Beschreibe noch einen erreichbaren Zugangspunkt in der Spielwelt.');
@@ -87,6 +89,7 @@ export function netArchitectureIssues(a){
   if(!bottom.some(r=>r.floor.id===a.virus.targetId))errors.push('Wähle für den Virus ein tatsächlich unterstes Stockwerk. Ein kurzer Seitenast reicht nicht.');
   if(!a.virus.effect.trim())errors.push('Beschreibe, was der Virus dauerhaft ändern soll.');
  }
+ const hostile=hostileNetrunnerIssues(a);errors.push(...hostile.errors);warnings.push(...hostile.warnings);
  return {errors,warnings,rows,bottom,controls:controls.length,demons:demons.length};
 }
 
@@ -100,7 +103,7 @@ export function removeNetFloor(a,id){
  if(a.floors.length<=3)throw Error('Mindestens drei Stockwerke bleiben erhalten.');
  const f=a.floors.find(f=>f.id===id);if(!f||f.parentId===null)throw Error('Der Einstieg bleibt erhalten.');
  if(a.floors.some(f=>f.parentId===id))throw Error('Entferne oder verbinde zuerst die nachfolgenden Stockwerke neu.');
- a.floors=a.floors.filter(f=>f.id!==id);if(a.virus.targetId===id)a.virus.targetId='';a.difficulty='custom';
+ a.floors=a.floors.filter(f=>f.id!==id);if(a.virus.targetId===id)a.virus.targetId='';pruneHostileNetrunner(a,f.parentId);a.difficulty='custom';
 }
 export function reparentNetFloor(a,id,parentId){
  const f=a.floors.find(f=>f.id===id);if(!f||f.parentId===null)throw Error('Der Einstieg hat keinen Vorgänger.');

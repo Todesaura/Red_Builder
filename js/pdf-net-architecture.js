@@ -1,8 +1,9 @@
-import {validateNetArchitecture,netArchitectureIssues,architectureDiagram,NET_TYPES,NET_DIFFICULTIES,netFilename} from './net-architecture.js?v=netbuilder1';
-import {netReferenceCards,netFloorSummary} from './net-architecture-reference.js?v=netcombat2';
+import {validateNetArchitecture,netArchitectureIssues,architectureDiagram,NET_TYPES,NET_DIFFICULTIES,netFilename} from './net-architecture.js?v=nethostile1';
+import {netReferenceCards,netFloorSummary} from './net-architecture-reference.js?v=nethostile1';
 import {pdfTheme,drawPdfHeader,numberPdfPages} from './pdf-theme.js?v=pdftheme1';
-import {drawReferencePages} from './pdf-reference-pages.js?v=netcombat2';
+import {drawReferencePages} from './pdf-reference-pages.js?v=nethostile1';
 import {loadPdfAsset,FONT_URL,wrapPdfText} from './pdf-character.js?v=pdftheme1';
+import {netActions} from './net-hostile-runner.js?v=nethostile1';
 
 export async function generateNetArchitecturePdf(architecture,rules,options={}){
  const a=validateNetArchitecture(architecture,rules),issues=netArchitectureIssues(a);
@@ -22,6 +23,11 @@ export async function generateNetArchitecturePdf(architecture,rules,options={}){
  page.drawText(`${a.floors.length} Stockwerke | ${NET_DIFFICULTIES[a.difficulty]?.name??'Eigener Aufbau'} | ${issues.controls} Kontrollknoten | ${issues.demons} ${issues.demons===1?'Dämon':'Dämonen'}`,{x:margin,y:cursor,font,size:9,color:muted});cursor-=17;
  for(const value of [`Zugang: ${a.access.trim()||'nicht festgelegt'}`,`Auftrag: ${a.objective.trim()||'nicht festgelegt'}`]){
   for(const line of wrapPdfText(text(value),font,9,543)){page.drawText(line,{x:margin,y:cursor,font,size:9,color:ink});cursor-=11;}
+  cursor-=3;
+ }
+ if(a.hostile.enabled){
+  const h=a.hostile,value=`Aktiver Gegner: ${h.name.trim()||'Netrunner'} | Start ${a.floors.findIndex(f=>f.id===h.startFloorId)+1} | Schnittstelle ${h.interface} / ${netActions(h.interface)} NET-Aktionen | ${h.controls.length} besetzte Knoten`;
+  for(const line of wrapPdfText(text(value),font,9,543)){page.drawText(line,{x:margin,y:cursor,font,size:9,color:red});cursor-=11;}
   cursor-=3;
  }
  page.drawText('GEHEIMER SL-PLAN', {x:margin,y:cursor,font:bold,size:9,color:red});cursor-=16;
@@ -47,8 +53,8 @@ export async function generateNetArchitecturePdf(architecture,rules,options={}){
   page.drawRectangle({x:row.x,y,width:24,height:row.height,color:f.type==='ice'?ink:red});
   page.drawText(String(row.number),{x:row.x+5,y:y+row.height/2-3,font:bold,size:10,color:white});
   bounded(`${NET_TYPES[f.type]}${f.label.trim()?' / '+f.label:''}`,row.x+31,y+row.height-11,row.width-40,9);
-  const marker=a.virus.enabled&&a.virus.targetId===f.id?'VIRUS-ZIEL | ':bottomIds.has(f.id)?'Unterster Punkt | ':'';
-  bounded(marker+netFloorSummary(f,rules),row.x+31,y+3,row.width-40,8,font,muted);
+  const marker=(a.hostile.enabled&&a.hostile.startFloorId===f.id?'NETRUNNER HIER | ':'')+(a.virus.enabled&&a.virus.targetId===f.id?'VIRUS-ZIEL | ':bottomIds.has(f.id)?'Unterster Punkt | ':'');
+  bounded(marker+netFloorSummary(f,rules,a),row.x+31,y+3,row.width-40,8,font,muted);
  }
  page.drawText('Kampf- und Stockwerk-Abläufe auf den Folgeseiten.',{x:margin,y:61,font,size:8,color:ink});
  page.drawText('Einrückung = digitale Tiefe; Nummer = Ablaufhilfe. Kurze Seitenäste sind nicht der tiefste Punkt.',{x:margin,y:46,font,size:8,color:muted});

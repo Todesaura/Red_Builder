@@ -1,5 +1,5 @@
-import {bindNetArchitecture} from './net-architecture-controller.js?v=netcombat2';
-import {downloadNetArchitecturePdf} from './pdf-net-architecture.js?v=netcombat2';
+import {bindNetArchitecture} from './net-architecture-controller.js?v=nethostile1';
+import {downloadNetArchitecturePdf} from './pdf-net-architecture.js?v=nethostile1';
 import {escapeHtml} from './html.js';
 const root=document.getElementById('net-app');
 async function start(){
