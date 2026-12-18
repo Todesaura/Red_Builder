@@ -82,6 +82,14 @@ test('UI zeigt auswählbare Stockwerke, Erklärungen und sicheren Text ohne HTML
  const html=renderNetArchitecture(state,rules);assert.match(html,/data-net-random/);assert.match(html,/data-net-select="floor-1"/);assert.match(html,/So leitest du dieses Stockwerk/);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>|<img/);
 });
 
+test('Lich ist im ICE-Auswahlfeld und im PDF-Text unter seinem Namen auffindbar; alte IDs behalten ihre Werte',()=>{
+ const {state}=mount(),a=state.architecture;a.floors[0].type='ice';a.floors[0].ice=['net-ice-liche'];
+ const old=validateNetArchitecture(JSON.parse(JSON.stringify(a)),rules),ice=rules.equipmentRules.items.find(i=>i.id==='net-ice-liche');
+ assert.equal(ice.name,'Lich');assert.equal(ice.originalName,'Liche');assert.equal(ice.netrunner.rez,25);
+ const html=renderNetArchitecture(state,rules);assert.match(html,/<option value="net-ice-liche" selected>Lich/);assert.doesNotMatch(html,/Leichnam/);
+ assert.match(JSON.stringify(netReferenceCards(old,rules)),/Lich/);assert.equal(old.floors[0].ice[0],'net-ice-liche');
+});
+
 test('Änderungen bleiben bei Auswahlwechsel erhalten; Zufall ist rückgängig und respektiert den Auftrag',async()=>{
  const {root,state,store}=mount({rng:rng(42)});
  const input=(scope,name,value)=>root.listeners.input({target:{dataset:{netScope:scope},name,value,tagName:'INPUT',type:'text'}});

@@ -4,7 +4,7 @@ export const NET_NAMES = {
  'net-program-armor':'Panzerung','net-program-flak':'Flak','net-program-shield':'Schild','net-program-banhammer':'Bannhammer',
  'net-program-sword':'Schwert','net-program-deckkrash':'Deckabsturz','net-program-hellbolt':'Höllenblitz',
  'net-program-nervescrub':'Nervenlöscher','net-program-poison-flatline':'Programmvergifter','net-program-superglue':'Sekundenkleber','net-program-vrizzbolt':'Nervenblitz',
- 'net-ice-asp':'Kobra','net-ice-giant':'Riese','net-ice-hellhound':'Höllenhund','net-ice-kraken':'Krake','net-ice-liche':'Leichnam',
+ 'net-ice-asp':'Kobra','net-ice-giant':'Riese','net-ice-hellhound':'Höllenhund','net-ice-kraken':'Krake','net-ice-liche':'Lich',
  'net-ice-raven':'Rabe','net-ice-scorpion':'Skorpion','net-ice-skunk':'Stinktier','net-ice-wisp':'Irrlicht','net-ice-dragon':'Drache','net-ice-killer':'Mörder','net-ice-sabertooth':'Säbelzahn',
  'net-hardware-backup-drive':'Sicherungslaufwerk','net-hardware-dna-lock':'DNS-Sperre','net-hardware-hardened-circuitry':'Gehärtete Schaltkreise',
  'net-hardware-insulated-wiring':'Isolierte Leitungen','net-hardware-krash-barrier':'Absturzsperre','net-hardware-range-upgrade':'Reichweitenverstärker',

@@ -1328,7 +1328,7 @@
     },
     {
       "id": "net-ice-liche",
-      "name": "Leichnam",
+      "name": "Lich",
       "cost": 500,
       "category": "netrunner",
       "description": "INT, REF und GES des Ziels sinken für eine Stunde um je 1W6, mindestens auf 1.",
